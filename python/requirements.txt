@@ -2,3 +2,7 @@ numpy
 scipy
 pandas
 matplotlib
+fastapi
+uvicorn
+requests
+matlabengine==25.2.2

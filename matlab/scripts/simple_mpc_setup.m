@@ -35,9 +35,13 @@ mpcobj.Weights.OutputVariables = [1 1];
 % Penalize rapid actuator changes
 mpcobj.Weights.ManipulatedVariablesRate = [0.1 0.1];
 
-% Heater constraints: 0 to 100%
+% HVAC constraints: cooling and heating
+% -1 = 100% cooling
+%  0 = HVAC off
+% +1 = 100% heating
+
 for i = 1:2
-    mpcobj.MV(i).Min = 0;
+    mpcobj.MV(i).Min = -1;
     mpcobj.MV(i).Max = 1;
 end
 

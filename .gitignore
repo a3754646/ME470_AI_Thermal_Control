@@ -21,3 +21,6 @@ results/
 # General temporary files
 *.log
 .DS_Store
+
+# Editor files
+.vscode/
