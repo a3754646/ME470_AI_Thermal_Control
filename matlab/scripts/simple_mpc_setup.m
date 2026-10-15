@@ -45,4 +45,7 @@ for i = 1:2
     mpcobj.MV(i).Max = 1;
 end
 
+% Initialize Python-controlled inputs
+u_python = [0; 0];
+
 disp('MPC initialized successfully');
