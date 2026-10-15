@@ -1,2 +1,12 @@
-# Auto detect text files and perform LF normalization
 * text=auto
+
+*.slx binary
+*.mdl binary
+*.slxp binary
+*.sldd binary
+*.mat binary
+*.mlx binary
+*.fig binary
+*.mlapp binary
+*.pdf binary
+*.xlsx binary
