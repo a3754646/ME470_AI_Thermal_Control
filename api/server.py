@@ -10,7 +10,7 @@ import matlab.engine
 app = FastAPI(title="ME 470 Control API")
 
 # This simplified Simulink plant models changes relative to 22 C.
-BASE_TEMPERATURE_C = 22.0
+BASE_TEMPERATURE_C = 23.0
 SIM_DT = 300.0  # 5 simulated minutes per step
 
 MODEL_FILE = (
