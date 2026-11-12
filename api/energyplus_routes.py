@@ -12,6 +12,10 @@ from api.tradeshow_simulation import (
 from pathlib import Path
 import json
 import uuid
+import matplotlib
+
+matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
 
 energyplus_router = APIRouter(prefix="/energyplus", tags=["EnergyPlus"])

@@ -18,7 +18,18 @@ import uuid
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-ENERGYPLUS_EXE = Path(r"C:\EnergyPlusV26-2-0\energyplus.exe")
+import os
+import sys
+
+ENERGYPLUS_EXE = Path(
+    os.environ.get(
+        "ENERGYPLUS_EXE",
+        "/Applications/EnergyPlus-26-2-0/energyplus"
+        if sys.platform == "darwin"
+        else r"C:\EnergyPlusV26-2-0\energyplus.exe"
+    )
+)
+
 BASE_MODEL = PROJECT_ROOT / "energyplus" / "epJSON" / "D06_Summer.epJSON"
 WEATHER_FILE = (
     PROJECT_ROOT
