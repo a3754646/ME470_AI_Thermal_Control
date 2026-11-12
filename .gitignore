@@ -24,3 +24,6 @@ results/
 
 # Editor files
 .vscode/
+
+# Generated EnergyPlus simulation results
+/energyplus/results/
