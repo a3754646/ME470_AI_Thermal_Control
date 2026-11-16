@@ -29,3 +29,8 @@ ui/node_modules/
 
 # Generated EnergyPlus simulation results
 /energyplus/results/
+
+# Python environment
+.venv/
+__pycache__/
+*.py[cod]
