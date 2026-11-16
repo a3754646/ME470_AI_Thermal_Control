@@ -24,3 +24,5 @@ results/
 
 # Editor files
 .vscode/
+# Frontend dependencies
+ui/node_modules/

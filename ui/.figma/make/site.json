@@ -1,0 +1,10 @@
+{
+  "description": "Monitor and manage HVAC systems from a single dashboard, with clear controls for temperature, operating modes, and comfort settings.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
