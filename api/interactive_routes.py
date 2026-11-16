@@ -188,7 +188,7 @@ def start(request: StartRequest):
 
         # Draw once per visitor session; both PID and MPC replay the same day.
         # No immediate repeat in the same season (within this server process).
-        available_days = [day for day in range(12, 20)
+        available_days = [day for day in range(10, 20)
                           if day != _last_day[request.season]]
         chosen_day = choice(available_days)
         _last_day[request.season] = chosen_day
