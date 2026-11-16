@@ -1,6 +1,6 @@
 import type { SimulationResult, TimeSeriesPoint } from '../types'
 
-const normalize = (value: string) => value.trim().toLowerCase().replaceAll(' ', '_')
+const normalize = (value: string) => value.trim().toLowerCase().replace(/ /g, '_')
 const findColumn = (headers: string[], names: string[]) => headers.findIndex(header => names.some(name => normalize(header).startsWith(name)))
 
 export function parseSimulationCsv(csv: string, filename: string): SimulationResult {
