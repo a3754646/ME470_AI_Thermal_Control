@@ -1,0 +1,779 @@
+! Generated scenario C04 Winter; equipment-capacity proxy for controller power percent.
+! ANNUAL HVAC BASELINE - Prepared for six controlled scenario comparisons
+! Model: one 80 m2 room, south 2.4 m2 window; 2500 W DX AC and 2500 W electric heat.
+! Dual thermostat heat 20 C / cool 24 C; 6 timesteps/hour; 1/1-12/31.
+! DX electricity = compressor + condenser fan, NOT independently metered compressor.
+! Compressor command and evaporator command NOT direct outputs; infer operating state from runtime/rates.
+! IMPORTANT: annual simulation needs Chicago O Hare EPW and a successful EnergyPlus 26.1 run.
+! The inherited Denver sizing design days remain in this file; replace with Chicago DDY
+! for formal sizing studies. Keep same weather and physics for all comparisons.
+! Mechanical supply outdoor air is zero; 0.25 ACH infiltration assumption added to this variant.
+
+!-Generator IDFEditor 1.55
+!-Option OriginalOrderTop UseSpecialFormat
+
+!-NOTE: All comments with '!-' are ignored by the IDFEditor and are generated automatically.
+!-      Use '!' comments if they need to be retained when using the IDFEditor.
+
+ThermostatSetpoint:DualSetpoint,
+    Room Dual Setpoint,      !- Name
+    Heating Setpoint Schedule,  !- Heating Setpoint Temperature Schedule Name
+    Cooling Setpoint Schedule; !- Cooling Setpoint Temperature Schedule Name
+
+Schedule:Compact,
+  Heating Setpoint Schedule,
+  Temperature,
+  Through: 12/31,
+  For: AllDays,
+  Until: 24:00, 20;       !- Field 4
+
+Schedule:Compact,
+  Cooling Setpoint Schedule,
+  Temperature,
+  Through: 12/31,
+  For: AllDays,
+  Until: 24:00, 24;       !- Field 4
+
+
+FenestrationSurface:Detailed,
+  South Window,
+  Window,
+  Window,
+  Zn001:Wall001,
+  ,
+  autocalculate,
+  ,
+  1,
+  4,
+  4, 0, 2,
+  4, 0, 0.8,
+  6, 0, 0.8,
+  6, 0, 2;                            !- X,Y,Z  4 {m}
+
+WindowMaterial:SimpleGlazingSystem,
+    Simple Window Glass,     !- Name
+    2.7,                     !- U-Factor {W/m2-K}
+    0.4;                     !- Solar Heat Gain Coefficient
+
+Construction,
+    Window,                  !- Name
+    Simple Window Glass;     !- Outside Layer
+
+ScheduleTypeLimits,
+    Control Type,            !- Name
+    0,                       !- Lower Limit Value
+    4,                       !- Upper Limit Value
+    Discrete,                !- Numeric Type
+    Dimensionless;           !- Unit Type
+
+Material:NoMass,
+    Simple Floor,            !- Name
+    Rough,                   !- Roughness
+    2,                       !- Thermal Resistance {m2-K/W}
+    0.9,                     !- Thermal Absorptance
+    0.7,                     !- Solar Absorptance
+    0.7;                     !- Visible Absorptance
+
+ZoneCapacitanceMultiplier:ResearchSpecial,Room Thermal Mass,ZONE ONE,10,1,1,1;
+
+OutdoorAir:Node,
+    Outdoor Air Node,        !- Name
+    -1,                      !- Height Above Ground {m}
+    ,                        !- Drybulb Temperature Schedule Name
+    ,                        !- Wetbulb Temperature Schedule Name
+    ,                        !- Wind Speed Schedule Name
+    ,                        !- Wind Direction Schedule Name
+    ,                        !- Wind Pressure Coefficient Curve Name
+    No,                      !- Symmetric Wind Pressure Coefficient Curve
+    Absolute;                !- Wind Angle Type
+
+Material,
+    Room Mass Material,      !- Name
+    MediumRough,             !- Roughness
+    0.1,                     !- Thickness {m}
+    1.4,                     !- Conductivity {W/m-K}
+    2200,                    !- Density {kg/m3}
+    880,                     !- Specific Heat {J/kg-K}
+    0.9,                     !- Thermal Absorptance
+    0.6,                     !- Solar Absorptance
+    0.6;                     !- Visible Absorptance
+
+Construction,
+    Room Mass Construction,  !- Name
+    Room Mass Material;      !- Outside Layer
+
+InternalMass,
+    Room Internal Mass,      !- Name
+    Room Mass Construction,  !- Construction Name
+    ZONE ONE,                !- Zone or ZoneList Name
+    ,                        !- Space or SpaceList Name
+    25;                      !- Surface Area {m2}
+
+Schedule:Constant,HVAC Always ON,Fraction,0;
+! OPTIONAL ASSUMPTION: constant baseline infiltration using 0.25 ACH
+ZoneInfiltration:DesignFlowRate,
+    Baseline Infiltration,
+    ZONE ONE,
+    Infiltration Always ON,
+    AirChanges/Hour,
+    ,
+    ,
+    ,
+    0.25,
+    1,
+    0,
+    0,
+    0;
+
+
+Sizing:Zone,
+    ZONE ONE,                !- Zone or ZoneList Name
+    SupplyAirTemperature,    !- Zone Cooling Design Supply Air Temperature Input Method
+    13,                      !- Zone Cooling Design Supply Air Temperature {C}
+    ,                        !- Zone Cooling Design Supply Air Temperature Difference {deltaC}
+    SupplyAirTemperature,    !- Zone Heating Design Supply Air Temperature Input Method
+    50,                      !- Zone Heating Design Supply Air Temperature {C}
+    ,                        !- Zone Heating Design Supply Air Temperature Difference {deltaC}
+    0.008,                   !- Zone Cooling Design Supply Air Humidity Ratio {kgWater/kgDryAir}
+    0.008,                   !- Zone Heating Design Supply Air Humidity Ratio {kgWater/kgDryAir}
+    ,                        !- Design Specification Outdoor Air Object Name
+    ,                        !- Zone Heating Sizing Factor
+    ,                        !- Zone Cooling Sizing Factor
+    DesignDay,               !- Cooling Design Air Flow Method
+    ,                        !- Cooling Design Air Flow Rate {m3/s}
+    0.000762,                !- Cooling Minimum Air Flow per Zone Floor Area {m3/s-m2}
+    ,                        !- Cooling Minimum Air Flow {m3/s}
+    0.2,                     !- Cooling Minimum Air Flow Fraction
+    DesignDay,               !- Heating Design Air Flow Method
+    ,                        !- Heating Design Air Flow Rate {m3/s}
+    0.002032,                !- Heating Maximum Air Flow per Zone Floor Area {m3/s-m2}
+    0.1415762,               !- Heating Maximum Air Flow {m3/s}
+    0.3,                     !- Heating Maximum Air Flow Fraction
+    ,                        !- Design Specification Zone Air Distribution Object Name
+    No,                      !- Account for Dedicated Outdoor Air System
+    NeutralSupplyAir,        !- Dedicated Outdoor Air System Control Strategy
+    autosize,                !- Dedicated Outdoor Air Low Setpoint Temperature for Design {C}
+    autosize,                !- Dedicated Outdoor Air High Setpoint Temperature for Design {C}
+    Sensible Load Only No Latent Load,  !- Zone Load Sizing Method
+    HumidityRatioDifference, !- Zone Latent Cooling Design Supply Air Humidity Ratio Input Method
+    ,                        !- Zone Dehumidification Design Supply Air Humidity Ratio {kgWater/kgDryAir}
+    0.005,                   !- Zone Cooling Design Supply Air Humidity Ratio Difference {kgWater/kgDryAir}
+    HumidityRatioDifference, !- Zone Latent Heating Design Supply Air Humidity Ratio Input Method
+    ,                        !- Zone Humidification Design Supply Air Humidity Ratio {kgWater/kgDryAir}
+    0.005,                   !- Zone Humidification Design Supply Air Humidity Ratio Difference {kgWater/kgDryAir}
+    ,                        !- Zone Humidistat Dehumidification Set Point Schedule Name
+    ,                        !- Zone Humidistat Humidification Set Point Schedule Name
+    Coincident,              !- Type of Space Sum to Use
+    None,                    !- Heating Coil Sizing Method
+    1;                       !- Maximum Heating Capacity To Cooling Load Sizing Ratio {W/W}
+
+OutputControl:Files,
+    Yes,                     !- Output CSV
+    Yes,                     !- Output MTR
+    Yes,                     !- Output ESO
+    Yes,                     !- Output EIO
+    Yes,                     !- Output Tabular
+    Yes,                     !- Output SQLite
+    Yes,                     !- Output JSON
+    Yes,                     !- Output AUDIT
+    Yes,                     !- Output Space Sizing
+    Yes,                     !- Output Zone Sizing
+    Yes,                     !- Output System Sizing
+    Yes,                     !- Output DXF
+    Yes,                     !- Output BND
+    Yes,                     !- Output RDD
+    Yes,                     !- Output MDD
+    Yes,                     !- Output MTD
+    Yes,                     !- Output END
+    Yes,                     !- Output SHD
+    Yes,                     !- Output DFS
+    Yes,                     !- Output GLHE
+    Yes,                     !- Output DelightIn
+    Yes,                     !- Output DelightELdmp
+    Yes,                     !- Output DelightDFdmp
+    Yes,                     !- Output EDD
+    Yes,                     !- Output DBG
+    Yes,                     !- Output PerfLog
+    Yes,                     !- Output SLN
+    Yes,                     !- Output SCI
+    Yes,                     !- Output WRL
+    Yes,                     !- Output Screen
+    Yes,                     !- Output ExtShd
+    Yes,                     !- Output Tarcog
+    Yes;                     !- Output Plant Component Sizing
+
+ZoneHVAC:EquipmentList,
+    Room Equipment List,     !- Name
+    SequentialLoad,          !- Load Distribution Scheme
+    ZoneHVAC:PackagedTerminalAirConditioner,  !- Zone Equipment 1 Object Type
+    Room PTAC,               !- Zone Equipment 1 Name
+    1,                       !- Zone Equipment 1 Cooling Sequence
+    1,                       !- Zone Equipment 1 Heating or No-Load Sequence
+    ,                        !- Zone Equipment 1 Sequential Cooling Fraction Schedule Name
+    ;                        !- Zone Equipment 1 Sequential Heating Fraction Schedule Name
+
+ZoneHVAC:EquipmentConnections,
+    ZONE ONE,                !- Zone Name
+    Room Equipment List,     !- Zone Conditioning Equipment List Name
+    PTAC Outlet Node,        !- Zone Air Inlet Node or NodeList Name
+    Room Return Node,        !- Zone Air Exhaust Node or NodeList Name
+    Room Air Node;           !- Zone Air Node Name
+
+ZoneControl:Thermostat,
+    Room Thermostat,         !- Name
+    ZONE ONE,                !- Zone or ZoneList Name
+    Thermostat Control Type Schedule,  !- Control Type Schedule Name
+    ThermostatSetpoint:DualSetpoint,  !- Control 1 Object Type
+    Room Dual Setpoint;      !- Control 1 Name
+
+ScheduleTypeLimits,
+    Temperature,             !- Name
+    -60,                     !- Lower Limit Value
+    200,                     !- Upper Limit Value
+    Continuous,              !- Numeric Type
+    Temperature;             !- Unit Type
+
+Schedule:Compact,
+    Thermostat Control Type Schedule,  !- Name
+    Control Type,            !- Schedule Type Limits Name
+    Through: 12/31,          !- Field 1
+    For: AllDays,            !- Field 2
+    Until: 24:00,  4;        !- Field 4
+
+Fan:OnOff,
+    Room Supply Fan,         !- Name
+    HVAC Always ON,          !- Availability Schedule Name
+    0.7,                     !- Fan Total Efficiency
+    75,                      !- Pressure Rise {Pa}
+    0.125,                   !- Maximum Flow Rate {m3/s}
+    0.9,                     !- Motor Efficiency
+    1,                       !- Motor In Airstream Fraction
+    Heating Coil Outlet,     !- Air Inlet Node Name
+    PTAC Outlet Node,        !- Air Outlet Node Name
+    ,                        !- Fan Power Ratio Function of Speed Ratio Curve Name
+    ,                        !- Fan Efficiency Ratio Function of Speed Ratio Curve Name
+    General;                 !- End-Use Subcategory
+
+Coil:Cooling:DX:SingleSpeed,
+    Room DX Cooling Coil,    !- Name
+    HVAC Always ON,          !- Availability Schedule Name
+    2500,                    !- Gross Rated Total Cooling Capacity {W}
+    0.75,                    !- Gross Rated Sensible Heat Ratio
+    3,                       !- Gross Rated Cooling COP {W/W}
+    0.125,                   !- Rated Air Flow Rate {m3/s}
+    773.3,                   !- 2017 Rated Evaporator Fan Power Per Volume Flow Rate {W/(m3/s)}
+    934.4,                   !- 2023 Rated Evaporator Fan Power Per Volume Flow Rate {W/(m3/s)}
+    Mixed Air Node,          !- Air Inlet Node Name
+    Cooling Coil Outlet,     !- Air Outlet Node Name
+    HPACCoolCapFT,           !- Total Cooling Capacity Function of Temperature Curve Name
+    HPACCoolCapFFF,          !- Total Cooling Capacity Function of Flow Fraction Curve Name
+    HPACCOOLEIRFT,           !- Energy Input Ratio Function of Temperature Curve Name
+    HPACCOOLEIRFFF,          !- Energy Input Ratio Function of Flow Fraction Curve Name
+    HPACCOOLPLFFPLR,         !- Part Load Fraction Correlation Curve Name
+    -25,                     !- Minimum Outdoor Dry-Bulb Temperature for Compressor Operation {C}
+    ,                        !- Nominal Time for Condensate Removal to Begin {s}
+    ,                        !- Ratio of Initial Moisture Evaporation Rate and Steady State Latent Capacity {dimensionless}
+    ,                        !- Maximum Cycling Rate {cycles/hr}
+    ,                        !- Latent Capacity Time Constant {s}
+    ,                        !- Condenser Air Inlet Node Name
+    AirCooled,               !- Condenser Type
+    0.9,                     !- Evaporative Condenser Effectiveness {dimensionless}
+    ,                        !- Evaporative Condenser Air Flow Rate {m3/s}
+    ,                        !- Evaporative Condenser Pump Rated Power Consumption {W}
+    ,                        !- Crankcase Heater Capacity {W}
+    ,                        !- Crankcase Heater Capacity Function of Temperature Curve Name
+    10,                      !- Maximum Outdoor Dry-Bulb Temperature for Crankcase Heater Operation {C}
+    ,                        !- Supply Water Storage Tank Name
+    ,                        !- Condensate Collection Water Storage Tank Name
+    ,                        !- Basin Heater Capacity {W/K}
+    2,                       !- Basin Heater Setpoint Temperature {C}
+    ,                        !- Basin Heater Operating Schedule Name
+    ,                        !- Sensible Heat Ratio Function of Temperature Curve Name
+    ,                        !- Sensible Heat Ratio Function of Flow Fraction Curve Name
+    No;                      !- Report ASHRAE Standard 127 Performance Ratings
+
+Coil:Heating:Electric,
+    Room Electric Heating Coil,  !- Name
+    ,                        !- Availability Schedule Name
+    1,                       !- Efficiency
+    2500,                    !- Nominal Capacity {W}
+    Cooling Coil Outlet,     !- Air Inlet Node Name
+    Heating Coil Outlet;     !- Air Outlet Node Name
+
+OutdoorAir:Mixer,
+    Room OA Mixer,           !- Name
+    Mixed Air Node,          !- Mixed Air Node Name
+    Outdoor Air Node,        !- Outdoor Air Stream Node Name
+    Relief Air Node,         !- Relief Air Stream Node Name
+    Room Return Node;        !- Return Air Stream Node Name
+
+ZoneHVAC:PackagedTerminalAirConditioner,
+    Room PTAC,               !- Name
+    HVAC Always ON,          !- Availability Schedule Name
+    Room Return Node,        !- Air Inlet Node Name
+    PTAC Outlet Node,        !- Air Outlet Node Name
+    OutdoorAir:Mixer,        !- Outdoor Air Mixer Object Type
+    Room OA Mixer,           !- Outdoor Air Mixer Name
+    0.125,                   !- Cooling Supply Air Flow Rate {m3/s}
+    0.125,                   !- Heating Supply Air Flow Rate {m3/s}
+    autosize,                !- No Load Supply Air Flow Rate {m3/s}
+    Yes,                     !- No Load Supply Air Flow Rate Control Set To Low Speed
+    0,                       !- Cooling Outdoor Air Flow Rate {m3/s}
+    0,                       !- Heating Outdoor Air Flow Rate {m3/s}
+    0,                       !- No Load Outdoor Air Flow Rate {m3/s}
+    Fan:OnOff,               !- Supply Air Fan Object Type
+    Room Supply Fan,         !- Supply Air Fan Name
+    Coil:Heating:Electric,   !- Heating Coil Object Type
+    Room Electric Heating Coil,  !- Heating Coil Name
+    Coil:Cooling:DX:SingleSpeed,  !- Cooling Coil Object Type
+    Room DX Cooling Coil,    !- Cooling Coil Name
+    DrawThrough,             !- Fan Placement
+    ,                        !- Supply Air Fan Operating Mode Schedule Name
+    ,                        !- Availability Manager List Name
+    ,                        !- Design Specification ZoneHVAC Sizing Object Name
+    None,                    !- Capacity Control Method
+    autosize,                !- Minimum Supply Air Temperature in Cooling Mode {C}
+    autosize;                !- Maximum Supply Air Temperature in Heating Mode {C}
+
+Curve:Biquadratic,
+    HPACCoolCapFT,           !- Name
+    0.766956,                !- Coefficient1 Constant
+    0.0107756,               !- Coefficient2 x
+    -0.0000414703,           !- Coefficient3 x**2
+    0.00134961,              !- Coefficient4 y
+    -0.000261144,            !- Coefficient5 y**2
+    0.000457488,             !- Coefficient6 x*y
+    12.77778,                !- Minimum Value of x
+    23.88889,                !- Maximum Value of x
+    18.0,                    !- Minimum Value of y
+    46.11111,                !- Maximum Value of y
+    ,                        !- Minimum Curve Output
+    ,                        !- Maximum Curve Output
+    Temperature,             !- Input Unit Type for X
+    Temperature,             !- Input Unit Type for Y
+    Dimensionless;           !- Output Unit Type
+
+Curve:Biquadratic,
+    HPACCOOLEIRFT,           !- Name
+    0.297145,                !- Coefficient1 Constant
+    0.0430933,               !- Coefficient2 x
+    -0.000748766,            !- Coefficient3 x**2
+    0.00597727,              !- Coefficient4 y
+    0.000482112,             !- Coefficient5 y**2
+    -0.000956448,            !- Coefficient6 x*y
+    12.77778,                !- Minimum Value of x
+    23.88889,                !- Maximum Value of x
+    18.0,                    !- Minimum Value of y
+    46.11111,                !- Maximum Value of y
+    ,                        !- Minimum Curve Output
+    ,                        !- Maximum Curve Output
+    Temperature,             !- Input Unit Type for X
+    Temperature,             !- Input Unit Type for Y
+    Dimensionless;           !- Output Unit Type
+
+Curve:Quadratic,
+    HPACCoolCapFFF,          !- Name
+    0.8,                     !- Coefficient1 Constant
+    0.2,                     !- Coefficient2 x
+    0.0,                     !- Coefficient3 x**2
+    0.5,                     !- Minimum Value of x
+    1.5;                     !- Maximum Value of x
+
+Curve:Quadratic,
+    HPACCOOLEIRFFF,          !- Name
+    1.156,                   !- Coefficient1 Constant
+    -0.1816,                 !- Coefficient2 x
+    0.0256,                  !- Coefficient3 x**2
+    0.5,                     !- Minimum Value of x
+    1.5;                     !- Maximum Value of x
+
+Curve:Quadratic,
+    HPACCOOLPLFFPLR,         !- Name
+    0.85,                    !- Coefficient1 Constant
+    0.15,                    !- Coefficient2 x
+    0.0,                     !- Coefficient3 x**2
+    0.0,                     !- Minimum Value of x
+    1.0;                     !- Maximum Value of x
+
+!1ZoneUncontrolled_win_1.idf
+! Basic file description:  Basic test for EnergyPlus.  Resistive Walls.  Regular (no ground contact) floor.
+!                          Regular roof.  1 Window
+!
+! Highlights:              Illustrates use of Window5DataFile.dat for Windows
+!
+!
+! Simulation Location/Run: Denver Stapleton Intl Arpt CO USA WMO=724690, 2 design days, 1 run period,
+!                          Run Control executes two design days (see RUN PERIOD object)
+!
+! Location:                Denver, CO
+!
+! Design Days:             Denver Stapleton Intl Arpt CO USA Annual Heating 99%, MaxDB=-16°C
+!                          Denver Stapleton Intl Arpt CO USA Annual Cooling (DB=>MWB) 1%, MaxDB=32.6°C MWB=15.6°C
+!
+! Run Period (Weather File): Full Annual Simulation, DENVER_STAPLETON_CO_USA_WMO_724690
+!
+! Run Control:             No zone or system sizing, design day run control (no weather file simulation)
+!
+! Building: Fictional 1 zone building with resistive walls.
+!
+!           The building is oriented due north.
+!
+! Floor Area:        232.25 m2
+! Number of Stories: 1
+!
+! Zone Description Details:
+!
+!       (0,15.24,0)                 (15.24,15.24,0)
+!              _____________________________
+!             |                             |
+!             |                             |
+!             |                             |
+!             |                             |
+!             |                             |
+!             |                             |
+!             |                             |
+!             |                             |
+!             |                             |
+!             |                             |
+!             |                             |
+!             |                             |
+!             |                             |
+!             |                             |
+!             |                             |
+!             |____[=Win X 2=]______________|
+!
+!          (0,0,0)                      (15.24,0,0)
+!
+! Internal gains description:     NA
+!
+! Interzone Surfaces:             None
+! Internal Mass:                  None
+! People:                         None
+! Lights:                         None
+! Equipment:                      None
+! Windows:                        0
+! Detached Shading:               None
+! Daylight:                       None
+! Natural Ventilation:            None
+! Compact Schedules:              NA (no schedules)
+! Solar Distribution:             MinimalShadowing
+!
+! HVAC:                           NA
+!
+! Zonal Equipment:                NA
+! Central Air Handling Equipment: No
+! System Equipment Autosize:      No
+! Purchased Cooling:              No
+! Purchased Heating:              No
+! Purchased Chilled Water:        No
+! Purchased Hot Water:            No
+! Coils:                          None
+! Pumps:                          None
+! Boilers:                        None
+! Chillers:                       None
+! Towers:                         None
+!
+! Results:
+! Standard Reports:               Variable Dictionary, Surfaces (dxf), Meter File
+! Timestep or Hourly Variables:   Hourly and Daily
+! Time bins Report:               None
+! HTML Report:                    None
+! Environmental Emissions:        None
+! Utility Tariffs:                None
+Version,26.1;
+Timestep,60;
+
+Building,
+    Simple One Zone w Windows,  !- Name
+    0,                       !- North Axis {deg}
+    Suburbs,                 !- Terrain
+    0.04,                    !- Loads Convergence Tolerance Value {W}
+    0.004,                   !- Temperature Convergence Tolerance Value {deltaC}
+    MinimalShadowing,        !- Solar Distribution
+    30,                      !- Maximum Number of Warmup Days
+    6;                       !- Minimum Number of Warmup Days
+
+HeatBalanceAlgorithm,ConductionTransferFunction;
+SurfaceConvectionAlgorithm:Inside,TARP;
+SurfaceConvectionAlgorithm:Outside,DOE-2;
+
+SimulationControl,
+    Yes,                     !- Do Zone Sizing Calculation
+    No,                      !- Do System Sizing Calculation
+    No,                      !- Do Plant Sizing Calculation
+    No,                      !- Run Simulation for Sizing Periods
+    Yes,                     !- Run Simulation for Weather File Run Periods
+    No,                      !- Do HVAC Sizing Simulation for Sizing Periods
+    1;                       !- Maximum Number of HVAC Sizing Simulation Passes
+
+RunPeriod,
+  Winter C04,
+  1,
+  15,
+  ,
+  1,
+  15,
+  ,
+  Thursday,
+  Yes,
+  Yes,
+  No,
+  Yes,
+  Yes;                     !- Use Weather File Snow Indicators
+
+Site:Location,
+    Chicago Ohare,           !- Name
+    41.98,                   !- Latitude {deg}
+    -87.92,                  !- Longitude {deg}
+    -6,                      !- Time Zone {hr}
+    201,                     !- Elevation {m}
+    No;                      !- Keep Site Location Information
+
+! Denver Stapleton Intl Arpt CO USA Annual Heating Design Conditions Wind Speed=2.3m/s Wind Dir=180
+! Coldest Month=December
+! Denver Stapleton Intl Arpt CO USA Annual Heating 99%, MaxDB=-16°C
+SizingPeriod:DesignDay,
+    Denver Stapleton Intl Arpt Ann Htg 99% Condns DB,  !- Name
+    12,                      !- Month
+    21,                      !- Day of Month
+    WinterDesignDay,         !- Day Type
+    -16,                     !- Maximum Dry-Bulb Temperature {C}
+    0.0,                     !- Daily Dry-Bulb Temperature Range {deltaC}
+    ,                        !- Dry-Bulb Temperature Range Modifier Type
+    ,                        !- Dry-Bulb Temperature Range Modifier Day Schedule Name
+    Wetbulb,                 !- Humidity Condition Type
+    -16,                     !- Wetbulb or DewPoint at Maximum Dry-Bulb {C}
+    ,                        !- Humidity Condition Day Schedule Name
+    ,                        !- Humidity Ratio at Maximum Dry-Bulb {kgWater/kgDryAir}
+    ,                        !- Enthalpy at Maximum Dry-Bulb {J/kg}
+    ,                        !- Daily Wet-Bulb Temperature Range {deltaC}
+    83411.,                  !- Barometric Pressure {Pa}
+    2.3,                     !- Wind Speed {m/s}
+    180,                     !- Wind Direction {deg}
+    No,                      !- Rain Indicator
+    No,                      !- Snow Indicator
+    No,                      !- Daylight Saving Time Indicator
+    ASHRAEClearSky,          !- Solar Model Indicator
+    ,                        !- Beam Solar Day Schedule Name
+    ,                        !- Diffuse Solar Day Schedule Name
+    ,                        !- ASHRAE Clear Sky Optical Depth for Beam Irradiance (taub) {dimensionless}
+    ,                        !- ASHRAE Clear Sky Optical Depth for Diffuse Irradiance (taud) {dimensionless}
+    0.00;                    !- Sky Clearness
+
+! Denver Stapleton Intl Arpt Annual Cooling Design Conditions Wind Speed=4m/s Wind Dir=120
+! Hottest Month=July
+! Denver Stapleton Intl Arpt CO USA Annual Cooling (DB=>MWB) 1%, MaxDB=32.6°C MWB=15.6°C
+SizingPeriod:DesignDay,
+    Denver Stapleton Intl Arpt Ann Clg 1% Condns DB=>MWB,  !- Name
+    7,                       !- Month
+    21,                      !- Day of Month
+    SummerDesignDay,         !- Day Type
+    32.6,                    !- Maximum Dry-Bulb Temperature {C}
+    15.2,                    !- Daily Dry-Bulb Temperature Range {deltaC}
+    ,                        !- Dry-Bulb Temperature Range Modifier Type
+    ,                        !- Dry-Bulb Temperature Range Modifier Day Schedule Name
+    Wetbulb,                 !- Humidity Condition Type
+    15.6,                    !- Wetbulb or DewPoint at Maximum Dry-Bulb {C}
+    ,                        !- Humidity Condition Day Schedule Name
+    ,                        !- Humidity Ratio at Maximum Dry-Bulb {kgWater/kgDryAir}
+    ,                        !- Enthalpy at Maximum Dry-Bulb {J/kg}
+    ,                        !- Daily Wet-Bulb Temperature Range {deltaC}
+    83411.,                  !- Barometric Pressure {Pa}
+    4,                       !- Wind Speed {m/s}
+    120,                     !- Wind Direction {deg}
+    No,                      !- Rain Indicator
+    No,                      !- Snow Indicator
+    No,                      !- Daylight Saving Time Indicator
+    ASHRAEClearSky,          !- Solar Model Indicator
+    ,                        !- Beam Solar Day Schedule Name
+    ,                        !- Diffuse Solar Day Schedule Name
+    ,                        !- ASHRAE Clear Sky Optical Depth for Beam Irradiance (taub) {dimensionless}
+    ,                        !- ASHRAE Clear Sky Optical Depth for Diffuse Irradiance (taud) {dimensionless}
+    1.00;                    !- Sky Clearness
+
+Material:NoMass,
+    R13LAYER,                !- Name
+    Rough,                   !- Roughness
+    2.290965,                !- Thermal Resistance {m2-K/W}
+    0.9000000,               !- Thermal Absorptance
+    0.7500000,               !- Solar Absorptance
+    0.7500000;               !- Visible Absorptance
+
+Material:NoMass,
+    R31LAYER,                !- Name
+    Rough,                   !- Roughness
+    5.456,                   !- Thermal Resistance {m2-K/W}
+    0.9000000,               !- Thermal Absorptance
+    0.7500000,               !- Solar Absorptance
+    0.7500000;               !- Visible Absorptance
+
+Construction,
+    R13WALL,                 !- Name
+    R13LAYER;                !- Outside Layer
+
+Construction,
+    FLOOR,                   !- Name
+    Simple Floor;            !- Outside Layer
+
+Construction,
+    ROOF31,                  !- Name
+    R31LAYER;                !- Outside Layer
+
+Site:GroundTemperature:BuildingSurface,18.89,18.92,19.02,19.12,19.21,19.23,19.07,19.32,19.09,19.21,19.13,18.96;
+
+Zone,
+    ZONE ONE,                !- Name
+    0,                       !- Direction of Relative North {deg}
+    0, 0, 0,                            !- X,Y,Z  {m}
+    1,                       !- Type
+    1,                       !- Multiplier
+    autocalculate,           !- Ceiling Height {m}
+    autocalculate;           !- Volume {m3}
+
+ScheduleTypeLimits,
+    Fraction,                !- Name
+    0.0,                     !- Lower Limit Value
+    1.0,                     !- Upper Limit Value
+    CONTINUOUS;              !- Numeric Type
+
+GlobalGeometryRules,
+    UpperLeftCorner,         !- Starting Vertex Position
+    CounterClockWise,        !- Vertex Entry Direction
+    World;                   !- Coordinate System
+
+BuildingSurface:Detailed,
+    Zn001:Wall001,           !- Name
+    Wall,                    !- Surface Type
+    R13WALL,                 !- Construction Name
+    ZONE ONE,                !- Zone Name
+    ,                        !- Space Name
+    Outdoors,                !- Outside Boundary Condition
+    ,                        !- Outside Boundary Condition Object
+    SunExposed,              !- Sun Exposure
+    WindExposed,             !- Wind Exposure
+    0.5000000,               !- View Factor to Ground
+    4,                       !- Number of Vertices
+    0, 0, 2.7,                          !- X,Y,Z  1 {m}
+    0, 0, 0,                            !- X,Y,Z  2 {m}
+    10, 0, 0,                           !- X,Y,Z  3 {m}
+    10, 0, 2.7;                         !- X,Y,Z  4 {m}
+
+BuildingSurface:Detailed,
+    Zn001:Wall002,           !- Name
+    Wall,                    !- Surface Type
+    R13WALL,                 !- Construction Name
+    ZONE ONE,                !- Zone Name
+    ,                        !- Space Name
+    Outdoors,                !- Outside Boundary Condition
+    ,                        !- Outside Boundary Condition Object
+    SunExposed,              !- Sun Exposure
+    WindExposed,             !- Wind Exposure
+    0.5000000,               !- View Factor to Ground
+    4,                       !- Number of Vertices
+    10, 0, 2.7,                         !- X,Y,Z  1 {m}
+    10, 0, 0,                           !- X,Y,Z  2 {m}
+    10, 8, 0,                           !- X,Y,Z  3 {m}
+    10, 8, 2.7;                         !- X,Y,Z  4 {m}
+
+BuildingSurface:Detailed,
+    Zn001:Wall003,           !- Name
+    Wall,                    !- Surface Type
+    R13WALL,                 !- Construction Name
+    ZONE ONE,                !- Zone Name
+    ,                        !- Space Name
+    Outdoors,                !- Outside Boundary Condition
+    ,                        !- Outside Boundary Condition Object
+    SunExposed,              !- Sun Exposure
+    WindExposed,             !- Wind Exposure
+    0.5000000,               !- View Factor to Ground
+    4,                       !- Number of Vertices
+    10, 8, 2.7,                         !- X,Y,Z  1 {m}
+    10, 8, 0,                           !- X,Y,Z  2 {m}
+    0, 8, 0,                            !- X,Y,Z  3 {m}
+    0, 8, 2.7;                          !- X,Y,Z  4 {m}
+
+BuildingSurface:Detailed,
+    Zn001:Wall004,           !- Name
+    Wall,                    !- Surface Type
+    R13WALL,                 !- Construction Name
+    ZONE ONE,                !- Zone Name
+    ,                        !- Space Name
+    Outdoors,                !- Outside Boundary Condition
+    ,                        !- Outside Boundary Condition Object
+    SunExposed,              !- Sun Exposure
+    WindExposed,             !- Wind Exposure
+    0.5000000,               !- View Factor to Ground
+    4,                       !- Number of Vertices
+    0, 8, 2.7,                          !- X,Y,Z  1 {m}
+    0, 8, 0,                            !- X,Y,Z  2 {m}
+    0, 0, 0,                            !- X,Y,Z  3 {m}
+    0, 0, 2.7;                          !- X,Y,Z  4 {m}
+
+BuildingSurface:Detailed,
+    Zn001:Flr001,            !- Name
+    Floor,                   !- Surface Type
+    FLOOR,                   !- Construction Name
+    ZONE ONE,                !- Zone Name
+    ,                        !- Space Name
+    Adiabatic,               !- Outside Boundary Condition
+    Zn001:Flr001,            !- Outside Boundary Condition Object
+    NoSun,                   !- Sun Exposure
+    NoWind,                  !- Wind Exposure
+    1.000000,                !- View Factor to Ground
+    4,                       !- Number of Vertices
+    10, 0.000000, 0.0,                  !- X,Y,Z  1 {m}
+    0.000000, 0.000000, 0.0,            !- X,Y,Z  2 {m}
+    0.000000, 8, 0.0,                   !- X,Y,Z  3 {m}
+    10, 8, 0.0;                         !- X,Y,Z  4 {m}
+
+BuildingSurface:Detailed,
+    Zn001:Roof001,           !- Name
+    Roof,                    !- Surface Type
+    ROOF31,                  !- Construction Name
+    ZONE ONE,                !- Zone Name
+    ,                        !- Space Name
+    Outdoors,                !- Outside Boundary Condition
+    ,                        !- Outside Boundary Condition Object
+    SunExposed,              !- Sun Exposure
+    WindExposed,             !- Wind Exposure
+    0,                       !- View Factor to Ground
+    4,                       !- Number of Vertices
+    0.000000, 8, 2.7,                   !- X,Y,Z  1 {m}
+    0.000000, 0.000000, 2.7,            !- X,Y,Z  2 {m}
+    10, 0.000000, 2.7,                  !- X,Y,Z  3 {m}
+    10, 8, 2.7;                         !- X,Y,Z  4 {m}
+
+! AI thermal-control training outputs: 10-minute zone timesteps
+Output:Variable,ZONE ONE,Zone Mean Air Temperature,Timestep;
+Output:Variable,ZONE ONE,Zone Air Relative Humidity,Timestep;
+Output:Variable,*,Site Outdoor Air Drybulb Temperature,Timestep;
+Output:Variable,ZONE ONE,Zone Thermostat Heating Setpoint Temperature,Timestep;
+Output:Variable,ZONE ONE,Zone Thermostat Cooling Setpoint Temperature,Timestep;
+Output:Variable,Heating Setpoint Schedule,Schedule Value,Timestep;
+Output:Variable,Cooling Setpoint Schedule,Schedule Value,Timestep;
+Output:Variable,Room DX Cooling Coil,Cooling Coil Total Cooling Rate,Timestep;
+Output:Variable,Room DX Cooling Coil,Cooling Coil Sensible Cooling Rate,Timestep;
+Output:Variable,Room DX Cooling Coil,Cooling Coil Latent Cooling Rate,Timestep;
+Output:Variable,Room DX Cooling Coil,Cooling Coil Runtime Fraction,Timestep;
+Output:Variable,Room DX Cooling Coil,Cooling Coil Electricity Rate,Timestep;
+Output:Variable,Room Electric Heating Coil,Heating Coil Heating Rate,Timestep;
+Output:Variable,Room Electric Heating Coil,Heating Coil Electricity Rate,Timestep;
+Output:Variable,Room Supply Fan,Fan Electricity Rate,Timestep;
+Output:Variable,*,Zone Air System Sensible Heating Rate,Timestep;
+Output:Variable,*,Zone Air System Sensible Cooling Rate,Timestep;
+
+Output:VariableDictionary,IDF;
+Output:Surfaces:Drawing,dxf;
+Output:Surfaces:List,details;
+Output:Constructions,Constructions;
+Output:Meter:MeterFileOnly,EnergyTransfer:Building,hourly;
+Output:Meter:MeterFileOnly,EnergyTransfer:Facility,hourly;
+
+OutputControl:Table:Style,
+    HTML;                    !- Column Separator
+
+Output:Table:SummaryReports,
+    AllSummary;              !- Report 1 Name
+
+
+Schedule:Constant,Infiltration Always ON,Fraction,1;

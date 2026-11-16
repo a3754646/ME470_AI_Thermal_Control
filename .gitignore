@@ -26,3 +26,6 @@ results/
 .vscode/
 # Frontend dependencies
 ui/node_modules/
+
+# Generated EnergyPlus simulation results
+/energyplus/results/

@@ -1,0 +1,899 @@
+{
+    "Building": {
+        "Simple One Zone w Windows": {
+            "loads_convergence_tolerance_value": 0.04,
+            "maximum_number_of_warmup_days": 30,
+            "minimum_number_of_warmup_days": 6,
+            "north_axis": 0,
+            "solar_distribution": "MinimalShadowing",
+            "temperature_convergence_tolerance_value": 0.004,
+            "terrain": "Suburbs"
+        }
+    },
+    "BuildingSurface:Detailed": {
+        "Zn001:Flr001": {
+            "construction_name": "FLOOR",
+            "number_of_vertices": 4,
+            "outside_boundary_condition": "Adiabatic",
+            "outside_boundary_condition_object": "Zn001:Flr001",
+            "sun_exposure": "NoSun",
+            "surface_type": "Floor",
+            "vertices": [
+                {
+                    "vertex_x_coordinate": 10,
+                    "vertex_y_coordinate": 0.0,
+                    "vertex_z_coordinate": 0.0
+                },
+                {
+                    "vertex_x_coordinate": 0.0,
+                    "vertex_y_coordinate": 0.0,
+                    "vertex_z_coordinate": 0.0
+                },
+                {
+                    "vertex_x_coordinate": 0.0,
+                    "vertex_y_coordinate": 8,
+                    "vertex_z_coordinate": 0.0
+                },
+                {
+                    "vertex_x_coordinate": 10,
+                    "vertex_y_coordinate": 8,
+                    "vertex_z_coordinate": 0.0
+                }
+            ],
+            "view_factor_to_ground": 1.0,
+            "wind_exposure": "NoWind",
+            "zone_name": "ZONE ONE"
+        },
+        "Zn001:Roof001": {
+            "construction_name": "ROOF31",
+            "number_of_vertices": 4,
+            "outside_boundary_condition": "Outdoors",
+            "sun_exposure": "SunExposed",
+            "surface_type": "Roof",
+            "vertices": [
+                {
+                    "vertex_x_coordinate": 0.0,
+                    "vertex_y_coordinate": 8,
+                    "vertex_z_coordinate": 2.7
+                },
+                {
+                    "vertex_x_coordinate": 0.0,
+                    "vertex_y_coordinate": 0.0,
+                    "vertex_z_coordinate": 2.7
+                },
+                {
+                    "vertex_x_coordinate": 10,
+                    "vertex_y_coordinate": 0.0,
+                    "vertex_z_coordinate": 2.7
+                },
+                {
+                    "vertex_x_coordinate": 10,
+                    "vertex_y_coordinate": 8,
+                    "vertex_z_coordinate": 2.7
+                }
+            ],
+            "view_factor_to_ground": 0,
+            "wind_exposure": "WindExposed",
+            "zone_name": "ZONE ONE"
+        },
+        "Zn001:Wall001": {
+            "construction_name": "R13WALL",
+            "number_of_vertices": 4,
+            "outside_boundary_condition": "Outdoors",
+            "sun_exposure": "SunExposed",
+            "surface_type": "Wall",
+            "vertices": [
+                {
+                    "vertex_x_coordinate": 0,
+                    "vertex_y_coordinate": 0,
+                    "vertex_z_coordinate": 2.7
+                },
+                {
+                    "vertex_x_coordinate": 0,
+                    "vertex_y_coordinate": 0,
+                    "vertex_z_coordinate": 0
+                },
+                {
+                    "vertex_x_coordinate": 10,
+                    "vertex_y_coordinate": 0,
+                    "vertex_z_coordinate": 0
+                },
+                {
+                    "vertex_x_coordinate": 10,
+                    "vertex_y_coordinate": 0,
+                    "vertex_z_coordinate": 2.7
+                }
+            ],
+            "view_factor_to_ground": 0.5,
+            "wind_exposure": "WindExposed",
+            "zone_name": "ZONE ONE"
+        },
+        "Zn001:Wall002": {
+            "construction_name": "R13WALL",
+            "number_of_vertices": 4,
+            "outside_boundary_condition": "Outdoors",
+            "sun_exposure": "SunExposed",
+            "surface_type": "Wall",
+            "vertices": [
+                {
+                    "vertex_x_coordinate": 10,
+                    "vertex_y_coordinate": 0,
+                    "vertex_z_coordinate": 2.7
+                },
+                {
+                    "vertex_x_coordinate": 10,
+                    "vertex_y_coordinate": 0,
+                    "vertex_z_coordinate": 0
+                },
+                {
+                    "vertex_x_coordinate": 10,
+                    "vertex_y_coordinate": 8,
+                    "vertex_z_coordinate": 0
+                },
+                {
+                    "vertex_x_coordinate": 10,
+                    "vertex_y_coordinate": 8,
+                    "vertex_z_coordinate": 2.7
+                }
+            ],
+            "view_factor_to_ground": 0.5,
+            "wind_exposure": "WindExposed",
+            "zone_name": "ZONE ONE"
+        },
+        "Zn001:Wall003": {
+            "construction_name": "R13WALL",
+            "number_of_vertices": 4,
+            "outside_boundary_condition": "Outdoors",
+            "sun_exposure": "SunExposed",
+            "surface_type": "Wall",
+            "vertices": [
+                {
+                    "vertex_x_coordinate": 10,
+                    "vertex_y_coordinate": 8,
+                    "vertex_z_coordinate": 2.7
+                },
+                {
+                    "vertex_x_coordinate": 10,
+                    "vertex_y_coordinate": 8,
+                    "vertex_z_coordinate": 0
+                },
+                {
+                    "vertex_x_coordinate": 0,
+                    "vertex_y_coordinate": 8,
+                    "vertex_z_coordinate": 0
+                },
+                {
+                    "vertex_x_coordinate": 0,
+                    "vertex_y_coordinate": 8,
+                    "vertex_z_coordinate": 2.7
+                }
+            ],
+            "view_factor_to_ground": 0.5,
+            "wind_exposure": "WindExposed",
+            "zone_name": "ZONE ONE"
+        },
+        "Zn001:Wall004": {
+            "construction_name": "R13WALL",
+            "number_of_vertices": 4,
+            "outside_boundary_condition": "Outdoors",
+            "sun_exposure": "SunExposed",
+            "surface_type": "Wall",
+            "vertices": [
+                {
+                    "vertex_x_coordinate": 0,
+                    "vertex_y_coordinate": 8,
+                    "vertex_z_coordinate": 2.7
+                },
+                {
+                    "vertex_x_coordinate": 0,
+                    "vertex_y_coordinate": 8,
+                    "vertex_z_coordinate": 0
+                },
+                {
+                    "vertex_x_coordinate": 0,
+                    "vertex_y_coordinate": 0,
+                    "vertex_z_coordinate": 0
+                },
+                {
+                    "vertex_x_coordinate": 0,
+                    "vertex_y_coordinate": 0,
+                    "vertex_z_coordinate": 2.7
+                }
+            ],
+            "view_factor_to_ground": 0.5,
+            "wind_exposure": "WindExposed",
+            "zone_name": "ZONE ONE"
+        }
+    },
+    "Coil:Cooling:DX:SingleSpeed": {
+        "Room DX Cooling Coil": {
+            "2017_rated_evaporator_fan_power_per_volume_flow_rate": 773.3,
+            "2023_rated_evaporator_fan_power_per_volume_flow_rate": 934.4,
+            "air_inlet_node_name": "Mixed Air Node",
+            "air_outlet_node_name": "Cooling Coil Outlet",
+            "availability_schedule_name": "HVAC Always ON",
+            "basin_heater_setpoint_temperature": 2,
+            "condenser_type": "AirCooled",
+            "energy_input_ratio_function_of_flow_fraction_curve_name": "HPACCOOLEIRFFF",
+            "energy_input_ratio_function_of_temperature_curve_name": "HPACCOOLEIRFT",
+            "evaporative_condenser_effectiveness": 0.9,
+            "gross_rated_cooling_cop": 3,
+            "gross_rated_sensible_heat_ratio": 0.75,
+            "gross_rated_total_cooling_capacity": 2250.0,
+            "maximum_outdoor_dry_bulb_temperature_for_crankcase_heater_operation": 10,
+            "minimum_outdoor_dry_bulb_temperature_for_compressor_operation": -25,
+            "part_load_fraction_correlation_curve_name": "HPACCOOLPLFFPLR",
+            "rated_air_flow_rate": 0.125,
+            "report_ashrae_standard_127_performance_ratings": "No",
+            "total_cooling_capacity_function_of_flow_fraction_curve_name": "HPACCoolCapFFF",
+            "total_cooling_capacity_function_of_temperature_curve_name": "HPACCoolCapFT"
+        }
+    },
+    "Coil:Heating:Electric": {
+        "Room Electric Heating Coil": {
+            "air_inlet_node_name": "Cooling Coil Outlet",
+            "air_outlet_node_name": "Heating Coil Outlet",
+            "efficiency": 1,
+            "nominal_capacity": 2250.0
+        }
+    },
+    "Construction": {
+        "FLOOR": {
+            "outside_layer": "Simple Floor"
+        },
+        "R13WALL": {
+            "outside_layer": "R13LAYER"
+        },
+        "ROOF31": {
+            "outside_layer": "R31LAYER"
+        },
+        "Room Mass Construction": {
+            "outside_layer": "Room Mass Material"
+        },
+        "Window": {
+            "outside_layer": "Simple Window Glass"
+        }
+    },
+    "Curve:Biquadratic": {
+        "HPACCOOLEIRFT": {
+            "coefficient1_constant": 0.297145,
+            "coefficient2_x": 0.0430933,
+            "coefficient3_x_2": -0.000748766,
+            "coefficient4_y": 0.00597727,
+            "coefficient5_y_2": 0.000482112,
+            "coefficient6_x_y": -0.000956448,
+            "input_unit_type_for_x": "Temperature",
+            "input_unit_type_for_y": "Temperature",
+            "maximum_value_of_x": 23.88889,
+            "maximum_value_of_y": 46.11111,
+            "minimum_value_of_x": 12.77778,
+            "minimum_value_of_y": 18.0,
+            "output_unit_type": "Dimensionless"
+        },
+        "HPACCoolCapFT": {
+            "coefficient1_constant": 0.766956,
+            "coefficient2_x": 0.0107756,
+            "coefficient3_x_2": -4.14703e-05,
+            "coefficient4_y": 0.00134961,
+            "coefficient5_y_2": -0.000261144,
+            "coefficient6_x_y": 0.000457488,
+            "input_unit_type_for_x": "Temperature",
+            "input_unit_type_for_y": "Temperature",
+            "maximum_value_of_x": 23.88889,
+            "maximum_value_of_y": 46.11111,
+            "minimum_value_of_x": 12.77778,
+            "minimum_value_of_y": 18.0,
+            "output_unit_type": "Dimensionless"
+        }
+    },
+    "Curve:Quadratic": {
+        "HPACCOOLEIRFFF": {
+            "coefficient1_constant": 1.156,
+            "coefficient2_x": -0.1816,
+            "coefficient3_x_2": 0.0256,
+            "maximum_value_of_x": 1.5,
+            "minimum_value_of_x": 0.5
+        },
+        "HPACCOOLPLFFPLR": {
+            "coefficient1_constant": 0.85,
+            "coefficient2_x": 0.15,
+            "coefficient3_x_2": 0.0,
+            "maximum_value_of_x": 1.0,
+            "minimum_value_of_x": 0.0
+        },
+        "HPACCoolCapFFF": {
+            "coefficient1_constant": 0.8,
+            "coefficient2_x": 0.2,
+            "coefficient3_x_2": 0.0,
+            "maximum_value_of_x": 1.5,
+            "minimum_value_of_x": 0.5
+        }
+    },
+    "Fan:OnOff": {
+        "Room Supply Fan": {
+            "air_inlet_node_name": "Heating Coil Outlet",
+            "air_outlet_node_name": "PTAC Outlet Node",
+            "availability_schedule_name": "HVAC Always ON",
+            "end_use_subcategory": "General",
+            "fan_total_efficiency": 0.7,
+            "maximum_flow_rate": 0.125,
+            "motor_efficiency": 0.9,
+            "motor_in_airstream_fraction": 1,
+            "pressure_rise": 75
+        }
+    },
+    "FenestrationSurface:Detailed": {
+        "South Window": {
+            "building_surface_name": "Zn001:Wall001",
+            "construction_name": "Window",
+            "multiplier": 1,
+            "number_of_vertices": 4,
+            "surface_type": "Window",
+            "vertex_1_x_coordinate": 4,
+            "vertex_1_y_coordinate": 0,
+            "vertex_1_z_coordinate": 2,
+            "vertex_2_x_coordinate": 4,
+            "vertex_2_y_coordinate": 0,
+            "vertex_2_z_coordinate": 0.8,
+            "vertex_3_x_coordinate": 6,
+            "vertex_3_y_coordinate": 0,
+            "vertex_3_z_coordinate": 0.8,
+            "vertex_4_x_coordinate": 6,
+            "vertex_4_y_coordinate": 0,
+            "vertex_4_z_coordinate": 2,
+            "view_factor_to_ground": "Autocalculate"
+        }
+    },
+    "GlobalGeometryRules": {
+        "GlobalGeometryRules 1": {
+            "coordinate_system": "World",
+            "starting_vertex_position": "UpperLeftCorner",
+            "vertex_entry_direction": "Counterclockwise"
+        }
+    },
+    "HeatBalanceAlgorithm": {
+        "HeatBalanceAlgorithm 1": {
+            "algorithm": "ConductionTransferFunction"
+        }
+    },
+    "InternalMass": {
+        "Room Internal Mass": {
+            "construction_name": "Room Mass Construction",
+            "surface_area": 25,
+            "zone_or_zonelist_name": "ZONE ONE"
+        }
+    },
+    "Material": {
+        "Room Mass Material": {
+            "conductivity": 1.4,
+            "density": 2200,
+            "roughness": "MediumRough",
+            "solar_absorptance": 0.6,
+            "specific_heat": 880,
+            "thermal_absorptance": 0.9,
+            "thickness": 0.1,
+            "visible_absorptance": 0.6
+        }
+    },
+    "Material:NoMass": {
+        "R13LAYER": {
+            "roughness": "Rough",
+            "solar_absorptance": 0.75,
+            "thermal_absorptance": 0.9,
+            "thermal_resistance": 2.290965,
+            "visible_absorptance": 0.75
+        },
+        "R31LAYER": {
+            "roughness": "Rough",
+            "solar_absorptance": 0.75,
+            "thermal_absorptance": 0.9,
+            "thermal_resistance": 5.456,
+            "visible_absorptance": 0.75
+        },
+        "Simple Floor": {
+            "roughness": "Rough",
+            "solar_absorptance": 0.7,
+            "thermal_absorptance": 0.9,
+            "thermal_resistance": 2,
+            "visible_absorptance": 0.7
+        }
+    },
+    "OutdoorAir:Mixer": {
+        "Room OA Mixer": {
+            "mixed_air_node_name": "Mixed Air Node",
+            "outdoor_air_stream_node_name": "Outdoor Air Node",
+            "relief_air_stream_node_name": "Relief Air Node",
+            "return_air_stream_node_name": "Room Return Node"
+        }
+    },
+    "OutdoorAir:Node": {
+        "Outdoor Air Node": {
+            "height_above_ground": -1,
+            "symmetric_wind_pressure_coefficient_curve": "No",
+            "wind_angle_type": "Absolute"
+        }
+    },
+    "Output:Constructions": {
+        "Output:Constructions 1": {
+            "details_type_1": "Constructions"
+        }
+    },
+    "Output:Meter:MeterFileOnly": {
+        "Output:Meter:MeterFileOnly 1": {
+            "key_name": "EnergyTransfer:Building",
+            "reporting_frequency": "Hourly"
+        },
+        "Output:Meter:MeterFileOnly 2": {
+            "key_name": "EnergyTransfer:Facility",
+            "reporting_frequency": "Hourly"
+        }
+    },
+    "Output:Surfaces:Drawing": {
+        "Output:Surfaces:Drawing 1": {
+            "report_type": "DXF"
+        }
+    },
+    "Output:Surfaces:List": {
+        "Output:Surfaces:List 1": {
+            "report_type": "Details"
+        }
+    },
+    "Output:Table:SummaryReports": {
+        "Output:Table:SummaryReports 1": {
+            "reports": [
+                {
+                    "report_name": "AllSummary"
+                }
+            ]
+        }
+    },
+    "Output:Variable": {
+        "Output:Variable 1": {
+            "key_value": "ZONE ONE",
+            "reporting_frequency": "Timestep",
+            "variable_name": "Zone Mean Air Temperature"
+        },
+        "Output:Variable 2": {
+            "key_value": "ZONE ONE",
+            "reporting_frequency": "Timestep",
+            "variable_name": "Zone Air Relative Humidity"
+        },
+        "Output:Variable 3": {
+            "key_value": "*",
+            "reporting_frequency": "Timestep",
+            "variable_name": "Site Outdoor Air Drybulb Temperature"
+        },
+        "Output:Variable 4": {
+            "key_value": "ZONE ONE",
+            "reporting_frequency": "Timestep",
+            "variable_name": "Zone Thermostat Heating Setpoint Temperature"
+        },
+        "Output:Variable 5": {
+            "key_value": "ZONE ONE",
+            "reporting_frequency": "Timestep",
+            "variable_name": "Zone Thermostat Cooling Setpoint Temperature"
+        },
+        "Output:Variable 6": {
+            "key_value": "Heating Setpoint Schedule",
+            "reporting_frequency": "Timestep",
+            "variable_name": "Schedule Value"
+        },
+        "Output:Variable 7": {
+            "key_value": "Cooling Setpoint Schedule",
+            "reporting_frequency": "Timestep",
+            "variable_name": "Schedule Value"
+        },
+        "Output:Variable 8": {
+            "key_value": "Room DX Cooling Coil",
+            "reporting_frequency": "Timestep",
+            "variable_name": "Cooling Coil Total Cooling Rate"
+        },
+        "Output:Variable 9": {
+            "key_value": "Room DX Cooling Coil",
+            "reporting_frequency": "Timestep",
+            "variable_name": "Cooling Coil Sensible Cooling Rate"
+        },
+        "Output:Variable 10": {
+            "key_value": "Room DX Cooling Coil",
+            "reporting_frequency": "Timestep",
+            "variable_name": "Cooling Coil Latent Cooling Rate"
+        },
+        "Output:Variable 11": {
+            "key_value": "Room DX Cooling Coil",
+            "reporting_frequency": "Timestep",
+            "variable_name": "Cooling Coil Runtime Fraction"
+        },
+        "Output:Variable 12": {
+            "key_value": "Room DX Cooling Coil",
+            "reporting_frequency": "Timestep",
+            "variable_name": "Cooling Coil Electricity Rate"
+        },
+        "Output:Variable 13": {
+            "key_value": "Room Electric Heating Coil",
+            "reporting_frequency": "Timestep",
+            "variable_name": "Heating Coil Heating Rate"
+        },
+        "Output:Variable 14": {
+            "key_value": "Room Electric Heating Coil",
+            "reporting_frequency": "Timestep",
+            "variable_name": "Heating Coil Electricity Rate"
+        },
+        "Output:Variable 15": {
+            "key_value": "Room Supply Fan",
+            "reporting_frequency": "Timestep",
+            "variable_name": "Fan Electricity Rate"
+        },
+        "Output:Variable 16": {
+            "key_value": "*",
+            "reporting_frequency": "Timestep",
+            "variable_name": "Zone Air System Sensible Heating Rate"
+        },
+        "Output:Variable 17": {
+            "key_value": "*",
+            "reporting_frequency": "Timestep",
+            "variable_name": "Zone Air System Sensible Cooling Rate"
+        }
+    },
+    "Output:VariableDictionary": {
+        "Output:VariableDictionary 1": {
+            "key_field": "IDF"
+        }
+    },
+    "OutputControl:Files": {
+        "OutputControl:Files 1": {
+            "output_audit": "Yes",
+            "output_bnd": "Yes",
+            "output_csv": "Yes",
+            "output_dbg": "Yes",
+            "output_delightdfdmp": "Yes",
+            "output_delighteldmp": "Yes",
+            "output_delightin": "Yes",
+            "output_dfs": "Yes",
+            "output_dxf": "Yes",
+            "output_edd": "Yes",
+            "output_eio": "Yes",
+            "output_end": "Yes",
+            "output_eso": "Yes",
+            "output_extshd": "Yes",
+            "output_glhe": "Yes",
+            "output_json": "Yes",
+            "output_mdd": "Yes",
+            "output_mtd": "Yes",
+            "output_mtr": "Yes",
+            "output_perflog": "Yes",
+            "output_plant_component_sizing": "Yes",
+            "output_rdd": "Yes",
+            "output_sci": "Yes",
+            "output_screen": "Yes",
+            "output_shd": "Yes",
+            "output_sln": "Yes",
+            "output_space_sizing": "Yes",
+            "output_sqlite": "Yes",
+            "output_system_sizing": "Yes",
+            "output_tabular": "Yes",
+            "output_tarcog": "Yes",
+            "output_wrl": "Yes",
+            "output_zone_sizing": "Yes"
+        }
+    },
+    "OutputControl:Table:Style": {
+        "OutputControl:Table:Style 1": {
+            "column_separator": "HTML"
+        }
+    },
+    "RunPeriod": {
+        "Winter A10": {
+            "apply_weekend_holiday_rule": "No",
+            "begin_day_of_month": 15,
+            "begin_month": 1,
+            "day_of_week_for_start_day": "Thursday",
+            "end_day_of_month": 15,
+            "end_month": 1,
+            "use_weather_file_daylight_saving_period": "Yes",
+            "use_weather_file_holidays_and_special_days": "Yes",
+            "use_weather_file_rain_indicators": "Yes",
+            "use_weather_file_snow_indicators": "Yes"
+        }
+    },
+    "Schedule:Compact": {
+        "Cooling Setpoint Schedule": {
+            "data": [
+                {
+                    "field": "Through: 12/31"
+                },
+                {
+                    "field": "For: AllDays"
+                },
+                {
+                    "field": "Until: 24:00"
+                },
+                {
+                    "field": 24
+                }
+            ],
+            "schedule_type_limits_name": "Temperature"
+        },
+        "Heating Setpoint Schedule": {
+            "data": [
+                {
+                    "field": "Through: 12/31"
+                },
+                {
+                    "field": "For: AllDays"
+                },
+                {
+                    "field": "Until: 24:00"
+                },
+                {
+                    "field": 20
+                }
+            ],
+            "schedule_type_limits_name": "Temperature"
+        },
+        "Thermostat Control Type Schedule": {
+            "data": [
+                {
+                    "field": "Through: 12/31"
+                },
+                {
+                    "field": "For: AllDays"
+                },
+                {
+                    "field": "Until: 24:00"
+                },
+                {
+                    "field": 4
+                }
+            ],
+            "schedule_type_limits_name": "Control Type"
+        }
+    },
+    "Schedule:Constant": {
+        "HVAC Always ON": {
+            "hourly_value": 1,
+            "schedule_type_limits_name": "Fraction"
+        }
+    },
+    "ScheduleTypeLimits": {
+        "Control Type": {
+            "lower_limit_value": 0,
+            "numeric_type": "Discrete",
+            "unit_type": "Dimensionless",
+            "upper_limit_value": 4
+        },
+        "Fraction": {
+            "lower_limit_value": 0.0,
+            "numeric_type": "Continuous",
+            "upper_limit_value": 1.0
+        },
+        "Temperature": {
+            "lower_limit_value": -60,
+            "numeric_type": "Continuous",
+            "unit_type": "Temperature",
+            "upper_limit_value": 200
+        }
+    },
+    "SimulationControl": {
+        "SimulationControl 1": {
+            "do_hvac_sizing_simulation_for_sizing_periods": "No",
+            "do_plant_sizing_calculation": "No",
+            "do_system_sizing_calculation": "No",
+            "do_zone_sizing_calculation": "Yes",
+            "maximum_number_of_hvac_sizing_simulation_passes": 1,
+            "run_simulation_for_sizing_periods": "No",
+            "run_simulation_for_weather_file_run_periods": "Yes"
+        }
+    },
+    "Site:GroundTemperature:BuildingSurface": {
+        "Site:GroundTemperature:BuildingSurface 1": {
+            "april_ground_temperature": 19.12,
+            "august_ground_temperature": 19.32,
+            "december_ground_temperature": 18.96,
+            "february_ground_temperature": 18.92,
+            "january_ground_temperature": 18.89,
+            "july_ground_temperature": 19.07,
+            "june_ground_temperature": 19.23,
+            "march_ground_temperature": 19.02,
+            "may_ground_temperature": 19.21,
+            "november_ground_temperature": 19.13,
+            "october_ground_temperature": 19.21,
+            "september_ground_temperature": 19.09
+        }
+    },
+    "Site:Location": {
+        "Chicago Ohare": {
+            "elevation": 201,
+            "keep_site_location_information": "No",
+            "latitude": 41.98,
+            "longitude": -87.92,
+            "time_zone": -6
+        }
+    },
+    "Sizing:Zone": {
+        "Sizing:Zone 1": {
+            "account_for_dedicated_outdoor_air_system": "No",
+            "cooling_design_air_flow_method": "DesignDay",
+            "cooling_minimum_air_flow_fraction": 0.2,
+            "cooling_minimum_air_flow_per_zone_floor_area": 0.000762,
+            "dedicated_outdoor_air_high_setpoint_temperature_for_design": "Autosize",
+            "dedicated_outdoor_air_low_setpoint_temperature_for_design": "Autosize",
+            "dedicated_outdoor_air_system_control_strategy": "NeutralSupplyAir",
+            "heating_coil_sizing_method": "None",
+            "heating_design_air_flow_method": "DesignDay",
+            "heating_maximum_air_flow": 0.1415762,
+            "heating_maximum_air_flow_fraction": 0.3,
+            "heating_maximum_air_flow_per_zone_floor_area": 0.002032,
+            "maximum_heating_capacity_to_cooling_load_sizing_ratio": 1,
+            "type_of_space_sum_to_use": "Coincident",
+            "zone_cooling_design_supply_air_humidity_ratio": 0.008,
+            "zone_cooling_design_supply_air_humidity_ratio_difference": 0.005,
+            "zone_cooling_design_supply_air_temperature": 13,
+            "zone_cooling_design_supply_air_temperature_input_method": "SupplyAirTemperature",
+            "zone_heating_design_supply_air_humidity_ratio": 0.008,
+            "zone_heating_design_supply_air_temperature": 50,
+            "zone_heating_design_supply_air_temperature_input_method": "SupplyAirTemperature",
+            "zone_humidification_design_supply_air_humidity_ratio_difference": 0.005,
+            "zone_latent_cooling_design_supply_air_humidity_ratio_input_method": "HumidityRatioDifference",
+            "zone_latent_heating_design_supply_air_humidity_ratio_input_method": "HumidityRatioDifference",
+            "zone_load_sizing_method": "Sensible Load Only No Latent Load",
+            "zone_or_zonelist_name": "ZONE ONE"
+        }
+    },
+    "SizingPeriod:DesignDay": {
+        "Denver Stapleton Intl Arpt Ann Clg 1% Condns DB=>MWB": {
+            "barometric_pressure": 83411.0,
+            "daily_dry_bulb_temperature_range": 15.2,
+            "day_of_month": 21,
+            "day_type": "SummerDesignDay",
+            "daylight_saving_time_indicator": "No",
+            "humidity_condition_type": "WetBulb",
+            "maximum_dry_bulb_temperature": 32.6,
+            "month": 7,
+            "rain_indicator": "No",
+            "sky_clearness": 1.0,
+            "snow_indicator": "No",
+            "solar_model_indicator": "ASHRAEClearSky",
+            "wetbulb_or_dewpoint_at_maximum_dry_bulb": 15.6,
+            "wind_direction": 120,
+            "wind_speed": 4
+        },
+        "Denver Stapleton Intl Arpt Ann Htg 99% Condns DB": {
+            "barometric_pressure": 83411.0,
+            "daily_dry_bulb_temperature_range": 0.0,
+            "day_of_month": 21,
+            "day_type": "WinterDesignDay",
+            "daylight_saving_time_indicator": "No",
+            "humidity_condition_type": "WetBulb",
+            "maximum_dry_bulb_temperature": -16,
+            "month": 12,
+            "rain_indicator": "No",
+            "sky_clearness": 0.0,
+            "snow_indicator": "No",
+            "solar_model_indicator": "ASHRAEClearSky",
+            "wetbulb_or_dewpoint_at_maximum_dry_bulb": -16,
+            "wind_direction": 180,
+            "wind_speed": 2.3
+        }
+    },
+    "SurfaceConvectionAlgorithm:Inside": {
+        "SurfaceConvectionAlgorithm:Inside 1": {
+            "algorithm": "TARP"
+        }
+    },
+    "SurfaceConvectionAlgorithm:Outside": {
+        "SurfaceConvectionAlgorithm:Outside 1": {
+            "algorithm": "DOE-2"
+        }
+    },
+    "ThermostatSetpoint:DualSetpoint": {
+        "Room Dual Setpoint": {
+            "cooling_setpoint_temperature_schedule_name": "Cooling Setpoint Schedule",
+            "heating_setpoint_temperature_schedule_name": "Heating Setpoint Schedule"
+        }
+    },
+    "Timestep": {
+        "Timestep 1": {
+            "number_of_timesteps_per_hour": 60
+        }
+    },
+    "Version": {
+        "Version 1": {
+            "version_identifier": "26.1"
+        }
+    },
+    "WindowMaterial:SimpleGlazingSystem": {
+        "Simple Window Glass": {
+            "solar_heat_gain_coefficient": 0.4,
+            "u_factor": 2.7
+        }
+    },
+    "Zone": {
+        "ZONE ONE": {
+            "ceiling_height": "Autocalculate",
+            "direction_of_relative_north": 0,
+            "multiplier": 1,
+            "type": 1,
+            "volume": "Autocalculate",
+            "x_origin": 0,
+            "y_origin": 0,
+            "z_origin": 0
+        }
+    },
+    "ZoneCapacitanceMultiplier:ResearchSpecial": {
+        "Room Thermal Mass": {
+            "carbon_dioxide_capacity_multiplier": 1,
+            "generic_contaminant_capacity_multiplier": 1,
+            "humidity_capacity_multiplier": 1,
+            "temperature_capacity_multiplier": 10,
+            "zone_or_zonelist_name": "ZONE ONE"
+        }
+    },
+    "ZoneControl:Thermostat": {
+        "Room Thermostat": {
+            "control_1_name": "Room Dual Setpoint",
+            "control_1_object_type": "ThermostatSetpoint:DualSetpoint",
+            "control_type_schedule_name": "Thermostat Control Type Schedule",
+            "zone_or_zonelist_name": "ZONE ONE"
+        }
+    },
+    "ZoneHVAC:EquipmentConnections": {
+        "ZoneHVAC:EquipmentConnections 1": {
+            "zone_air_exhaust_node_or_nodelist_name": "Room Return Node",
+            "zone_air_inlet_node_or_nodelist_name": "PTAC Outlet Node",
+            "zone_air_node_name": "Room Air Node",
+            "zone_conditioning_equipment_list_name": "Room Equipment List",
+            "zone_name": "ZONE ONE"
+        }
+    },
+    "ZoneHVAC:EquipmentList": {
+        "Room Equipment List": {
+            "equipment": [
+                {
+                    "zone_equipment_cooling_sequence": 1,
+                    "zone_equipment_heating_or_no_load_sequence": 1,
+                    "zone_equipment_name": "Room PTAC",
+                    "zone_equipment_object_type": "ZoneHVAC:PackagedTerminalAirConditioner"
+                }
+            ],
+            "load_distribution_scheme": "SequentialLoad"
+        }
+    },
+    "ZoneHVAC:PackagedTerminalAirConditioner": {
+        "Room PTAC": {
+            "air_inlet_node_name": "Room Return Node",
+            "air_outlet_node_name": "PTAC Outlet Node",
+            "availability_schedule_name": "HVAC Always ON",
+            "capacity_control_method": "None",
+            "cooling_coil_name": "Room DX Cooling Coil",
+            "cooling_coil_object_type": "Coil:Cooling:DX:SingleSpeed",
+            "cooling_outdoor_air_flow_rate": 0,
+            "cooling_supply_air_flow_rate": 0.125,
+            "fan_placement": "DrawThrough",
+            "heating_coil_name": "Room Electric Heating Coil",
+            "heating_coil_object_type": "Coil:Heating:Electric",
+            "heating_outdoor_air_flow_rate": 0,
+            "heating_supply_air_flow_rate": 0.125,
+            "maximum_supply_air_temperature_in_heating_mode": "Autosize",
+            "minimum_supply_air_temperature_in_cooling_mode": "Autosize",
+            "no_load_outdoor_air_flow_rate": 0,
+            "no_load_supply_air_flow_rate": "Autosize",
+            "no_load_supply_air_flow_rate_control_set_to_low_speed": "Yes",
+            "outdoor_air_mixer_name": "Room OA Mixer",
+            "outdoor_air_mixer_object_type": "OutdoorAir:Mixer",
+            "supply_air_fan_name": "Room Supply Fan",
+            "supply_air_fan_object_type": "Fan:OnOff"
+        }
+    },
+    "ZoneInfiltration:DesignFlowRate": {
+        "Baseline Infiltration": {
+            "air_changes_per_hour": 0.25,
+            "constant_term_coefficient": 1,
+            "design_flow_rate_calculation_method": "AirChanges/Hour",
+            "schedule_name": "HVAC Always ON",
+            "temperature_term_coefficient": 0,
+            "velocity_squared_term_coefficient": 0,
+            "velocity_term_coefficient": 0,
+            "zone_or_zonelist_or_space_or_spacelist_name": "ZONE ONE"
+        }
+    }
+}
