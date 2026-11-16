@@ -1,40 +1,103 @@
+
 function [duty, integralNext, errorNow] = me470_legacy_pid_step(Tin, Tsp, season, integralPrev, previousError)
-% ME470 baseline: fixed-gain, slowly updated discrete PID.
+% ME 470 - Conventional PID HVAC Controller
+%
+% Purpose:
+%   Track desired indoor temperature using feedback-only PID control.
+%   No prediction, weather forecast, or occupancy feedforward.
 %
 % Inputs:
-%   Tin, Tsp      current/target indoor temperatures [deg C]
-%   season        'summer' (cooling) or 'winter' (heating)
-%   integralPrev  accumulated error [deg C * min]
-%   previousError previous sampled control error [deg C]
+%   Tin           Current indoor temperature [C]
+%   Tsp           Desired indoor temperature [C]
+%   season        'summer' or 'winter'
+%   integralPrev  Previous accumulated error [C*min]
+%   previousError Previous temperature error [C]
 %
 % Outputs:
-%   duty          normalized HVAC demand 0..1 (NOT compressor speed)
-%   integralNext  integrator for next call [deg C * min]
-%   errorNow      current control error [deg C]
+%   duty          HVAC availability request [0,1]
+%   integralNext  Updated integral state
+%   errorNow      Current control error
 %
-% This controller is updated every 30 minutes by Python and has no weather
-% forecast, occupancy feedforward, adaptation, or scheduled gain changes.
-% Fixed gains are deliberately simple/untuned; not designed to be optimal.
-% Python then quantizes duty into 5-minute ON/OFF availability periods.
+% IMPORTANT:
+%   Python currently calls this function every 30 minutes.
+%   Python converts the duty request into 5-minute ON/OFF periods.
 %
-% Gains are initial demonstrator settings: NOT identified/tuned on EnergyPlus.
-Kp = 0.55;  % normalized HVAC demand per deg C
-Ki = 0.008; % normalized HVAC demand per (deg C * min)
-Kd = 0.40;  % normalized HVAC demand * min per deg C
+%   These gains are initial tuning candidates and must be validated
+%   using EnergyPlus simulations.
+
+%% 1. Controller time step
 sampleMinutes = 30.0;
 
+%% 2. Seasonal controller settings
 if strcmpi(season, 'summer')
-    errorNow = Tin - Tsp;  % positive means cooling needed
+
+    % Cooling: positive error means room is too hot.
+    errorNow = Tin - Tsp;
+
+    Kp = 0.80;
+    Ki = 0.005;
+    Kd = 1.00;
+
+    % Nominal HVAC availability near the setpoint.
+    baseDuty = 0.30;
+
 elseif strcmpi(season, 'winter')
-    errorNow = Tsp - Tin;  % positive means heating needed
+
+    % Heating: positive error means room is too cold.
+    errorNow = Tsp - Tin;
+
+    Kp = 0.75;
+    Ki = 0.005;
+    Kd = 1.00;
+
+    baseDuty = 0.45;
+
 else
     error('Expected season summer or winter, got: %s', season);
 end
 
-% Basic bounded integrator (degree-C-minutes). A simple form of antiwindup.
-integralNext = max(-40.0, min(40.0, integralPrev + errorNow * sampleMinutes));
+%% 3. Derivative term
+% Responds to the rate of change in temperature error.
 derivative = (errorNow - previousError) / sampleMinutes;
 
-rawDemand = Kp * errorNow + Ki * integralNext + Kd * derivative;
+%% 4. Integral term
+% Accumulate temperature error to reduce steady-state offset.
+integralLimit = 100.0;
+
+candidateIntegral = integralPrev + errorNow * sampleMinutes;
+
+candidateIntegral = max( ...
+    -integralLimit, ...
+    min(integralLimit, candidateIntegral) ...
+);
+
+%% 5. Compute preliminary PID demand
+rawCandidate = baseDuty ...
+    + Kp * errorNow ...
+    + Ki * candidateIntegral ...
+    + Kd * derivative;
+
+%% 6. Conditional integration anti-windup
+% Prevent the integral from growing when the HVAC command
+% is already saturated in the same direction as the error.
+
+if (rawCandidate > 1.0 && errorNow > 0) || ...
+   (rawCandidate < 0.0 && errorNow < 0)
+
+    integralNext = integralPrev;
+
+else
+    integralNext = candidateIntegral;
+
+end
+
+%% 7. Final PID demand
+rawDemand = baseDuty ...
+    + Kp * errorNow ...
+    + Ki * integralNext ...
+    + Kd * derivative;
+
+%% 8. Limit output to available HVAC range
 duty = max(0.0, min(1.0, rawDemand));
+
 end
