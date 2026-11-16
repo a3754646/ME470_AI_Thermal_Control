@@ -14,6 +14,10 @@ import uuid
 from pathlib import Path
 from threading import Lock
 
+from api.interactive_occupancy import (
+    COOKING_EQUIPMENT_NAME, register_occupancy_callback,
+)
+
 from api.energyplus_adapter import (
     BASE_MODEL, ENERGYPLUS_EXE, PROJECT_ROOT, RESULTS_ROOT,
     COL_INDOOR, COL_COOLING_POWER, COL_HEATING_POWER,
@@ -105,8 +109,25 @@ def check_inputs(location, season, occupants, desired_temp_c):
     return target, model, weather
 
 
-def make_scenario(model_path, target, season, occupants, destination, controller):
+def make_scenario(model_path, target, season, occupants, destination, controller,
+                  interactive_cooking=False, simulation_day=None):
     model = json.loads(model_path.read_text(encoding="utf-8-sig"))
+
+    # Interactive mode: choose an actual one-day weather-file RunPeriod.
+    # Changing the label alone would keep identical weather and graphs.
+    if simulation_day is not None:
+        month = 7 if season == "summer" else 12
+        run_periods = model.get("RunPeriod", {})
+        if len(run_periods) != 1:
+            raise ValueError(
+                "Expected exactly one RunPeriod in the D06 EnergyPlus model"
+            )
+        period = next(iter(run_periods.values()))
+        period["begin_month"] = month
+        period["end_month"] = month
+        period["begin_day_of_month"] = simulation_day
+        period["end_day_of_month"] = simulation_day
+
     model["People"]["Scenario Occupants"]["number_of_people"] = occupants
     schedules = model["Schedule:Compact"]
 
@@ -124,6 +145,35 @@ def make_scenario(model_path, target, season, occupants, destination, controller
         ] = ACTUATOR_SCHEDULE
         model.setdefault("Schedule:Constant", {})[ACTUATOR_SCHEDULE] = {
             "schedule_type_limits_name": "Fraction", "hourly_value": 1.0
+        }
+
+    if interactive_cooking:
+        # The cooking load starts OFF. At the 1 PM checkpoint, the EnergyPlus
+        # Python actuator overrides this object's Electricity Rate [W].
+        # All supplied electric power enters the zone as heat; this is an
+        # intentionally simple cooking approximation, not an appliance model.
+        schedule = "ME470 Cooking Baseline OFF"
+        model.setdefault("Schedule:Constant", {})[schedule] = {
+            "schedule_type_limits_name": "Fraction", "hourly_value": 0.0
+        }
+        model.setdefault("ElectricEquipment", {})[COOKING_EQUIPMENT_NAME] = {
+            "zone_or_zonelist_or_space_or_spacelist_name": ZONE_NAME,
+            "schedule_name": schedule,
+            "design_level_calculation_method": "EquipmentLevel",
+            "design_level": 1800.0,
+            "fraction_latent": 0.0,
+            "fraction_radiant": 0.2,
+            "fraction_lost": 0.0,
+            "end_use_subcategory": "Interactive Cooking",
+        }
+        # Optional but useful: recorded equipment power confirms that EnergyPlus
+        # ACTUALLY applied the input rather than merely returning a UI choice.
+        outputs = model.setdefault("Output:Variable", {})
+        output_name = "ME470 Cooking Electricity Rate"
+        outputs[output_name] = {
+            "key_value": COOKING_EQUIPMENT_NAME,
+            "variable_name": "Electric Equipment Electricity Rate",
+            "reporting_frequency": "Timestep",
         }
 
     destination.write_text(json.dumps(model, indent=2), encoding="utf-8")
@@ -148,9 +198,18 @@ def analyze_result(csv_path, target, season):
     return summary
 
 
-def run_case(controller, location="Chicago", season="summer", occupants=4, desired_temp_c=None, engine=None):
+def run_case(controller, location="Chicago", season="summer", occupants=4,
+             desired_temp_c=None, engine=None, occupancy_checkpoint=None,
+             simulation_day=None):
     if controller not in ("thermostat", "pid", "mpc"):
         raise ValueError("controller must be thermostat, pid, or mpc")
+    if simulation_day is not None and (
+        type(simulation_day) is not int or not 10 <= simulation_day <= 19
+    ):
+        raise ValueError("simulation_day must be a whole-number day from 10 to 19")
+
+    if occupancy_checkpoint is not None and controller == "thermostat":
+        raise ValueError("Interactive occupancy requires PID or MPC controller")
 
     target, model_path, weather_path = check_inputs(
         location, season, occupants, desired_temp_c
@@ -159,7 +218,9 @@ def run_case(controller, location="Chicago", season="summer", occupants=4, desir
     output = folder / "output"
     output.mkdir(parents=True, exist_ok=True)
     scenario = folder / "scenario.epJSON"
-    make_scenario(model_path, target, season, occupants, scenario, controller)
+    make_scenario(model_path, target, season, occupants, scenario, controller,
+                  interactive_cooking=(occupancy_checkpoint is not None),
+                  simulation_day=simulation_day)
     args = ["-w", str(weather_path), "-d", str(output), "-r", str(scenario)]
     commands = []
 
@@ -283,6 +344,14 @@ def run_case(controller, location="Chicago", season="summer", occupants=4, desir
                 except Exception as exc:
                     errors.append(str(exc))
 
+            # Register occupancy first so the 1 PM visitor decision is applied
+            # before the zone heat balance and before the controller callback.
+            occupancy_callback = None
+            if occupancy_checkpoint is not None:
+                occupancy_callback = register_occupancy_callback(
+                    api, state, occupancy_checkpoint, errors,
+                )
+
             api.runtime.callback_begin_zone_timestep_before_init_heat_balance(state, callback)
             try:
                 exit_code = api.runtime.run_energyplus(state, args)
@@ -311,7 +380,10 @@ def run_case(controller, location="Chicago", season="summer", occupants=4, desir
     return {
         "controller": controller,
         "season": season,
-        "simulated_day": SEASON_DATES[season],
+        "simulated_day": (
+            f'{"July" if season == "summer" else "December"} {simulation_day}'
+            if simulation_day is not None else SEASON_DATES[season]
+        ),
         "location": location,
         "occupants_selected": occupants,
         "desired_temp_c": target,

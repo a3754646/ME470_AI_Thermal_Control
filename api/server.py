@@ -17,6 +17,7 @@ MATLAB PID/MPC comparison endpoints will be added later.
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from api.interactive_routes import router as interactive_router
 from api.energyplus_routes import router as energyplus_router
 
 from pathlib import Path
@@ -35,6 +36,8 @@ app = FastAPI(
     ),
     version="1.0.0",
 )
+
+app.include_router(interactive_router)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = PROJECT_ROOT / "energyplus" / "results"
