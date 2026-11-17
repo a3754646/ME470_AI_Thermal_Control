@@ -137,9 +137,9 @@ def make_scenario(model_path, target, season, occupants, destination, controller
     schedules["Cooling Setpoint Schedule"]["data"][-1]["field"] = cooling
     schedules["Heating Setpoint Schedule"]["data"][-1]["field"] = heating
 
-    if controller in ("pid", "mpc"):
-        # The PTAC availability schedule controls both coils and its fan;
-        # this is NOT direct compressor-frequency control.
+    if controller == "pid":
+        # Preserve the original PID availability/PWM control. For MPC, leave
+        # the PTAC available and supervise its thermostat setpoint instead.
         model["ZoneHVAC:PackagedTerminalAirConditioner"][PTAC_NAME][
             "availability_schedule_name"
         ] = ACTUATOR_SCHEDULE
@@ -256,8 +256,10 @@ def run_case(controller, location="Chicago", season="summer", occupants=4,
             errors = []
             handles = {}
             clock = 0
-            current_command = 1.0
-            last_command = 1.0
+            current_command = float(target) if controller == "mpc" else 1.0
+            last_command = current_command
+            thermostat_writes = 0
+            thermostat_handle = -1
             integral = 0.0  # Degrees-C * minutes, PID accumulator
             previous_error = 0.0
             pid_duty = 0.0
@@ -276,9 +278,10 @@ def run_case(controller, location="Chicago", season="summer", occupants=4,
                     return
                 try:
                     if not initialized:
-                        handles["actuator"] = exchange.get_actuator_handle(
-                            s, "Schedule:Constant", "Schedule Value", ACTUATOR_SCHEDULE
-                        )
+                        if controller == "pid":
+                            handles["actuator"] = exchange.get_actuator_handle(
+                                s, "Schedule:Constant", "Schedule Value", ACTUATOR_SCHEDULE
+                            )
                         for name, key, label in (
                             ("Zone Mean Air Temperature", ZONE_NAME, "indoor"),
                             ("Site Outdoor Air Drybulb Temperature", "Environment", "outdoor"),
@@ -326,20 +329,37 @@ def run_case(controller, location="Chicago", season="summer", occupants=4,
                                 float(occupied), float(last_command), season,
                                 nargout=1
                             ))
-                            current_command = 1.0 if current_command >= 0.5 else 0.0
+                            # MATLAB now returns a temperature in Celsius.
+                            # Keep commands near the user's target during the
+                            # bridge test; the trained MPC will later choose
+                            # optimal values using a learned thermal model.
+                            physical_low, physical_high = (
+                                (22.0, 30.0) if season == "summer" else (18.0, 24.0)
+                            )
+                            command_low = max(physical_low, target - 1.0)
+                            command_high = min(physical_high, target + 1.0)
+                            current_command = max(
+                                command_low, min(command_high, current_command)
+                            )
 
                         commands.append({
                             "time_minutes": clock,
                             "indoor_c": temp,
                             "outdoor_c": outdoor,
                             "occupants": occupied,
-                            "enable_command": int(current_command),
+                            "enable_command": (
+                                int(current_command) if controller == "pid" else ""
+                            ),
+                            "thermostat_command_c": (
+                                round(current_command, 3) if controller == "mpc" else ""
+                            ),
                             "pid_duty_fraction": (
                                 round(pid_duty, 4) if controller == "pid" else ""
                             ),
                         })
                         last_command = current_command
-                    exchange.set_actuator_value(s, handles["actuator"], current_command)
+                    if controller == "pid":
+                        exchange.set_actuator_value(s, handles["actuator"], current_command)
                     clock += 1
                 except Exception as exc:
                     errors.append(str(exc))
@@ -353,6 +373,45 @@ def run_case(controller, location="Chicago", season="summer", occupants=4,
                 )
 
             api.runtime.callback_begin_zone_timestep_before_init_heat_balance(state, callback)
+
+            if controller == "mpc":
+                # Separate callback matters: EnergyPlus may have multiple
+                # SYSTEM time steps per ZONE time step. Reapply the most recent
+                # MATLAB command before HVAC prediction, but do NOT call
+                # MATLAB or increment the controller clock here.
+                thermostat_type = (
+                    "Cooling Setpoint" if season == "summer" else "Heating Setpoint"
+                )
+
+                def apply_thermostat_setpoint(s):
+                    nonlocal thermostat_writes, thermostat_handle
+                    if errors or not exchange.api_data_fully_ready(s) or exchange.warmup_flag(s):
+                        return
+                    try:
+                        if exchange.kind_of_sim(s) != 3:
+                            return
+                        if thermostat_handle == -1:
+                            thermostat_handle = exchange.get_actuator_handle(
+                                s, "Zone Temperature Control", thermostat_type, ZONE_NAME
+                            )
+                            if thermostat_handle == -1:
+                                diag = folder / "available_thermostat_api_data.csv"
+                                raw = exchange.list_available_api_data_csv(s)
+                                diag.write_bytes(raw if isinstance(raw, bytes) else str(raw).encode())
+                                raise RuntimeError(
+                                    f"Missing thermostat actuator {thermostat_type} for {ZONE_NAME}; "
+                                    f"see {diag}"
+                                )
+                            print(f"MPC thermostat actuator ready: {thermostat_type}", flush=True)
+                        exchange.set_actuator_value(s, thermostat_handle, float(current_command))
+                        thermostat_writes += 1
+                    except Exception as exc:
+                        errors.append(f"Thermostat callback failed: {exc}")
+
+                api.runtime.callback_begin_system_timestep_before_predictor(
+                    state, apply_thermostat_setpoint
+                )
+
             try:
                 exit_code = api.runtime.run_energyplus(state, args)
             finally:
@@ -361,6 +420,8 @@ def run_case(controller, location="Chicago", season="summer", occupants=4,
                 raise RuntimeError("Control callback failed: " + errors[0])
             if not initialized:
                 raise RuntimeError("EnergyPlus completed without initializing controller")
+            if controller == "mpc" and thermostat_writes == 0:
+                raise RuntimeError("No continuous thermostat actuator commands were applied")
         finally:
             if dll_context is not None:
                 dll_context.close()
@@ -387,11 +448,15 @@ def run_case(controller, location="Chicago", season="summer", occupants=4,
         "location": location,
         "occupants_selected": occupants,
         "desired_temp_c": target,
-        "actuator": "PTAC availability" if controller != "thermostat" else "built-in thermostat",
+        "actuator": (
+            "PTAC availability" if controller == "pid" else
+            "Zone thermostat heating/cooling setpoint" if controller == "mpc" else
+            "built-in thermostat"
+        ),
         "control_strategy": (
             "MATLAB fixed-gain PID, 30-minute PWM supervision"
             if controller == "pid" else
-            "MATLAB provisional binary MPC, 5-minute supervision"
+            "MATLAB temporary continuous-setpoint supervisory policy, 5-minute updates; not trained MPC"
             if controller == "mpc" else "EnergyPlus built-in thermostat"
         ),
         "csv_path": str(csv_path),
@@ -425,9 +490,10 @@ def compare_controllers(location="Chicago", season="summer", occupants=4, desire
             ),
         },
         "warning": (
-            "PID is a fixed-gain MATLAB PID converted to 30-minute time-"
-            "proportioning ON/OFF availability; MPC is provisional binary "
-            "MATLAB MPC. Both supervise the EnergyPlus PTAC thermostat. "
-            "Neither directly controls compressor speed or heating capacity."
+            "PID remains fixed-gain, 30-minute PWM ON/OFF availability. "
+            "The MPC branch currently tests continuous thermostat-setpoint "
+            "supervision using a temporary MATLAB feedback policy; it is NOT "
+            "yet the trained predictive controller. Neither directly controls "
+            "compressor speed or heating capacity."
         ),
     }
