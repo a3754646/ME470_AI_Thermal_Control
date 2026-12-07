@@ -24,6 +24,8 @@ from api.energyplus_adapter import (
     parse_one_day_csv,
 )
 
+from api.trained_mpc_bridge import trained_mpc_step
+
 SIMULATION_LOCK = Lock()  # Keep two cases from overlapping in EnergyPlus/MATLAB.
 
 WEATHER_DIR = PROJECT_ROOT / "energyplus" / "Weather_EPW"
@@ -258,6 +260,7 @@ def run_case(controller, location="Chicago", season="summer", occupants=4,
             clock = 0
             current_command = float(target) if controller == "mpc" else 1.0
             last_command = current_command
+            last_temperature = None
             thermostat_writes = 0
             thermostat_handle = -1
             integral = 0.0  # Degrees-C * minutes, PID accumulator
@@ -271,7 +274,7 @@ def run_case(controller, location="Chicago", season="summer", occupants=4,
             exchange.request_variable(state, "Zone People Occupant Count", ZONE_NAME)
 
             def callback(s):
-                nonlocal clock, current_command, last_command
+                nonlocal clock, current_command, last_command, last_temperature
                 nonlocal integral, previous_error, pid_duty, pid_on_slots
                 nonlocal initialized
                 if errors or not exchange.api_data_fully_ready(s) or exchange.warmup_flag(s):
@@ -324,15 +327,19 @@ def run_case(controller, location="Chicago", season="summer", occupants=4,
                             # ON for the first N five-minute slots in the window.
                             current_command = 1.0 if slot < pid_on_slots else 0.0
                         else:
-                            current_command = float(engine.me470_seasonal_mpc_step(
-                                float(temp), float(outdoor), float(target),
-                                float(occupied), float(last_command), season,
-                                nargout=1
-                            ))
-                            # MATLAB now returns a temperature in Celsius.
-                            # Keep commands near the user's target during the
-                            # bridge test; the trained MPC will later choose
-                            # optimal values using a learned thermal model.
+                            current_command = trained_mpc_step(
+                                engine, indoor_c=float(temp),
+                                outdoor_c=float(outdoor), target_c=float(target),
+                                occupants=float(occupied),
+                                previous_command_c=float(last_command),
+                                season=season, minute=clock,
+                                previous_indoor_c=last_temperature,
+                                occupancy_checkpoint=occupancy_checkpoint,
+                                location=location,
+                            )
+                            last_temperature = float(temp)
+                            # MATLAB trained MPC returns a thermostat temperature in Celsius.
+                            # Keep an additional safety bound in Python.
                             physical_low, physical_high = (
                                 (22.0, 30.0) if season == "summer" else (18.0, 24.0)
                             )
@@ -456,7 +463,7 @@ def run_case(controller, location="Chicago", season="summer", occupants=4,
         "control_strategy": (
             "MATLAB fixed-gain PID, 30-minute PWM supervision"
             if controller == "pid" else
-            "MATLAB temporary continuous-setpoint supervisory policy, 5-minute updates; not trained MPC"
+            "MATLAB trained stable-v3 predictive MPC, 60-minute horizon, 5-minute updates; Chicago only"
             if controller == "mpc" else "EnergyPlus built-in thermostat"
         ),
         "csv_path": str(csv_path),
@@ -491,9 +498,8 @@ def compare_controllers(location="Chicago", season="summer", occupants=4, desire
         },
         "warning": (
             "PID remains fixed-gain, 30-minute PWM ON/OFF availability. "
-            "The MPC branch currently tests continuous thermostat-setpoint "
-            "supervision using a temporary MATLAB feedback policy; it is NOT "
-            "yet the trained predictive controller. Neither directly controls "
-            "compressor speed or heating capacity."
+            "The MPC branch uses a Chicago-trained stable-v3 predictive "
+            "thermostat-setpoint optimizer. Energy savings are not yet "
+            "established; PID and MPC have different control authority."
         ),
     }
