@@ -1,51 +1,45 @@
-function enable = me470_seasonal_mpc_step(Tin, Tout, Tsp, occ, previousEnable, season)
-% ME470 temporary binary MPC for cooling (summer) or electric heat (winter).
-% NOT the trained controller. Coefficients are provisional, not identified.
-% Command = PTAC availability (0 or 1); internal thermostat still regulates.
+function commandC = me470_seasonal_mpc_step(Tin, Tout, Tsp, occ, previousCommand, season)
+% ME470 CONTINUOUS THERMOSTAT INTERFACE CHECK (NOT YET TRAINED MPC).
+% Called every 5 min by tradeshow_simulation.py.
+%
+% The command is the EnergyPlus PTAC thermostat SETPOINT, in deg C,
+% NOT an on/off availability command or compressor power.
+%
+% Temporary two-sided proportional supervisory law. It deliberately uses
+% NO provisional, untrained HVAC dynamics. Replace with identified-model
+% MPC after collecting system-identification data.
+%
+% Tout and occ remain in the function signature for API compatibility;
+% they will be inputs to the trained predictor.
 
-N = 6;               % six 5-minute prediction intervals = 30 minutes
-outdoorCoupling = 0.04;
-hvacEffect = 0.40;
-occupancyEffect = 0.015 * max(occ, 0);
-wComfort = 45;
-wEnergy = 0.10;
-wSwitch = 0.06;
-
-bestCost = inf;
-enable = 1.0;
-for sequence = 0:(2^N - 1)
-    T = Tin;
-    last = previousEnable;
-    cost = 0;
-    for k = 1:N
-        u = double(bitget(uint32(sequence), k));
-        Tnatural = T + outdoorCoupling * (Tout - T) + occupancyEffect;
-        if strcmpi(season, 'summer')
-            % Cooling only operates if the thermostat also calls for it.
-            if u == 1
-                Tnext = max(Tsp, Tnatural - hvacEffect);
-            else
-                Tnext = Tnatural;
-            end
-            comfortError = max(0, Tnext - (Tsp + 0.1));
-        elseif strcmpi(season, 'winter')
-            if u == 1
-                Tnext = min(Tsp, Tnatural + hvacEffect);
-            else
-                Tnext = Tnatural;
-            end
-            comfortError = max(0, (Tsp - 0.1) - Tnext);
-        else
-            error('Unknown season: %s', season);
-        end
-        cost = cost + wComfort * comfortError^2 + wEnergy * u ...
-                    + wSwitch * abs(u - last);
-        T = Tnext;
-        last = u;
-    end
-    if cost < bestCost
-        bestCost = cost;
-        enable = double(bitget(uint32(sequence), 1));
-    end
+if strcmpi(season, 'summer')
+    seasonMin = 22.0;
+    seasonMax = 30.0;
+elseif strcmpi(season, 'winter')
+    seasonMin = 18.0;
+    seasonMax = 24.0;
+else
+    error('Unknown season: %s', season);
 end
+
+% Keep the commanded thermostat setpoint within 1 degree of visitor target.
+lo = max(seasonMin, Tsp - 1.0);
+hi = min(seasonMax, Tsp + 1.0);
+if lo > hi
+    error('Setpoint %.2f C is outside permitted %s range', Tsp, season);
+end
+
+if ~isfinite(previousCommand) || previousCommand < lo || previousCommand > hi
+    previousCommand = Tsp;
+end
+
+% For cooling: Tin > Tsp -> lower cooling setpoint -> more cooling.
+% For heating: Tin < Tsp -> raise heating setpoint -> more heating.
+% Both have the same signed feedback expression.
+rawCommand = Tsp + 0.75 * (Tsp - Tin);
+rawCommand = max(lo, min(hi, rawCommand));
+
+% Limit change to 0.25 deg C per 5-min control interval for a smoother test.
+step = max(-0.25, min(0.25, rawCommand - previousCommand));
+commandC = max(lo, min(hi, previousCommand + step));
 end
