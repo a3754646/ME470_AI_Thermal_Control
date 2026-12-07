@@ -19,6 +19,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from api.interactive_routes import router as interactive_router
 from api.energyplus_routes import router as energyplus_router
+from api.random_thermal_routes import router as random_thermal_router
 
 from pathlib import Path
 from fastapi.staticfiles import StaticFiles
@@ -38,6 +39,7 @@ app = FastAPI(
 )
 
 app.include_router(interactive_router)
+app.include_router(random_thermal_router)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = PROJECT_ROOT / "energyplus" / "results"
