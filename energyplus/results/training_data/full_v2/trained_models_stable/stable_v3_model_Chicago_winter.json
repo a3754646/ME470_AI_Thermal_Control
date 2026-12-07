@@ -1,0 +1,242 @@
+{
+  "model_version": "ME470-stable-v3-ridge-thermal-energy",
+  "nonlinear_demand_feature_cap_c": 3.0,
+  "note": "Nonlinear demand inputs are saturated. Indoor temperature forecasts are not clipped.",
+  "is_mpc": false,
+  "is_pinn": false,
+  "step_minutes": 5,
+  "required_inputs": [
+    "current temperature",
+    "previous 5-min change",
+    "outdoor weather forecast",
+    "future commanded thermostat setpoint",
+    "occupancy schedule",
+    "cooking heat load",
+    "time of day"
+  ],
+  "energy_target_definition": "5-min HVAC coil+fan electricity kWh; excludes cooking electricity",
+  "forecast_assumption": "During offline evaluation, future measured outdoor weather is used as an ideal weather forecast; occupant/cooking future plans must be known at prediction time.",
+  "temperature_delta_model": {
+    "feature_names": [
+      "outdoor_minus_indoor_c",
+      "thermostat_minus_indoor_c",
+      "cooling_demand_c",
+      "heating_demand_c",
+      "occupants",
+      "cooking_kw",
+      "past_five_min_temp_change_c",
+      "outdoor_c",
+      "indoor_c",
+      "cooking_times_capped_cooling_demand",
+      "capped_cooling_demand_squared",
+      "capped_heating_demand_squared",
+      "day_sin",
+      "day_cos",
+      "day_sin_2",
+      "day_cos_2"
+    ],
+    "feature_mean": [
+      -25.752586960866687,
+      0.14540640924552173,
+      0.2891901838588452,
+      0.43459659310436577,
+      2.4059717382888115,
+      0.05017421602787451,
+      6.18637949900355e-05,
+      -4.987811411149874,
+      20.76477554971704,
+      0.057529991316692154,
+      0.4605649211051194,
+      0.6962340054740814,
+      -4.9480418310854135e-17,
+      -0.0034843205574913113,
+      4.973612716237491e-17,
+      -0.00348432055749133
+    ],
+    "feature_scale": [
+      3.723650172355806,
+      1.076527967795165,
+      0.6270529595457189,
+      0.7171854112023233,
+      1.5626871252638648,
+      0.26971071926746354,
+      0.10131534498157316,
+      3.8229006346984873,
+      1.4604819163592564,
+      0.4710536733796111,
+      1.3781154558722615,
+      1.5693970296097768,
+      0.7083376033211464,
+      0.7058652132181555,
+      0.7083376033211464,
+      0.7058652132181604
+    ],
+    "intercept": 0.00024114719948175266,
+    "standardized_coefficients": [
+      0.006546624179844221,
+      0.059483218231935094,
+      -0.06819426523866384,
+      0.0296630855379881,
+      0.004934378369903827,
+      0.01044359193721213,
+      0.04160314407627884,
+      0.005113506951887776,
+      -0.0033063807430068824,
+      0.005426058999305642,
+      0.06922186941027353,
+      -0.044507585158842164,
+      -0.0006495699746562164,
+      -0.010849696021023227,
+      -0.0016678260363930857,
+      0.005729113590727019
+    ],
+    "ridge_alpha": 20.0
+  },
+  "hvac_energy_model": {
+    "feature_names": [
+      "outdoor_minus_indoor_c",
+      "thermostat_minus_indoor_c",
+      "cooling_demand_c",
+      "heating_demand_c",
+      "occupants",
+      "cooking_kw",
+      "past_five_min_temp_change_c",
+      "outdoor_c",
+      "indoor_c",
+      "cooking_times_capped_cooling_demand",
+      "capped_cooling_demand_squared",
+      "capped_heating_demand_squared",
+      "day_sin",
+      "day_cos",
+      "day_sin_2",
+      "day_cos_2"
+    ],
+    "feature_mean": [
+      -25.752586960866687,
+      0.14540640924552173,
+      0.2891901838588452,
+      0.43459659310436577,
+      2.4059717382888115,
+      0.05017421602787451,
+      6.18637949900355e-05,
+      -4.987811411149874,
+      20.76477554971704,
+      0.057529991316692154,
+      0.4605649211051194,
+      0.6962340054740814,
+      -4.9480418310854135e-17,
+      -0.0034843205574913113,
+      4.973612716237491e-17,
+      -0.00348432055749133
+    ],
+    "feature_scale": [
+      3.723650172355806,
+      1.076527967795165,
+      0.6270529595457189,
+      0.7171854112023233,
+      1.5626871252638648,
+      0.26971071926746354,
+      0.10131534498157316,
+      3.8229006346984873,
+      1.4604819163592564,
+      0.4710536733796111,
+      1.3781154558722615,
+      1.5693970296097768,
+      0.7083376033211464,
+      0.7058652132181555,
+      0.7083376033211464,
+      0.7058652132181604
+    ],
+    "intercept": 0.12378558872925946,
+    "standardized_coefficients": [
+      -0.006592867201584995,
+      0.052787972342918175,
+      -0.057096755776671525,
+      0.029316043507799257,
+      -0.005980126782473255,
+      -0.00950089238075924,
+      0.023418304417871332,
+      -0.0049179669595687545,
+      0.003936119990020113,
+      0.0035246483548025368,
+      0.059928827450948755,
+      -0.04286961157495818,
+      7.315454605773135e-05,
+      0.01210996117430996,
+      0.0010693572275374294,
+      -0.006665583844371063
+    ],
+    "ridge_alpha": 0.1
+  },
+  "validation": {
+    "location": "Chicago",
+    "season": "winter",
+    "train_days": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "hyperparam_validation_days": [
+      17
+    ],
+    "unseen_test_days": [
+      18,
+      19
+    ],
+    "train_samples": 20664,
+    "test_samples": 5166,
+    "temperature_ridge_alpha": 20.0,
+    "energy_ridge_alpha": 0.1,
+    "one_step_temperature_mae_c": 0.02928894732862236,
+    "one_step_persistence_mae_c": 0.0550501753659563,
+    "five_min_energy_mae_kwh": 0.023841454468571017,
+    "five_min_energy_mean_baseline_mae_kwh": 0.08118017510627018,
+    "five_min_energy_zero_baseline_mae_kwh": 0.1449751172634908,
+    "mean_actual_five_min_energy_kwh": 0.1449751172634908,
+    "horizon_results": {
+      "30": {
+        "forecast_count": 846,
+        "temperature_mae_c": 0.1708860403490096,
+        "temperature_rmse_c": 0.21434570479137255,
+        "persistence_mae_c": 0.2949905346344186,
+        "energy_mae_kwh_per_horizon": 0.12602219176781837,
+        "worst_absolute_temperature_error_c": 0.724363088868401
+      },
+      "60": {
+        "forecast_count": 828,
+        "temperature_mae_c": 0.24514155322872686,
+        "temperature_rmse_c": 0.32534085591853074,
+        "persistence_mae_c": 0.4949649977635301,
+        "energy_mae_kwh_per_horizon": 0.21580753528278926,
+        "worst_absolute_temperature_error_c": 1.342593122180503
+      },
+      "120": {
+        "forecast_count": 792,
+        "temperature_mae_c": 0.2946340320040144,
+        "temperature_rmse_c": 0.40918728292213546,
+        "persistence_mae_c": 0.6937337848202286,
+        "energy_mae_kwh_per_horizon": 0.38425239879334644,
+        "worst_absolute_temperature_error_c": 1.76135288513224
+      }
+    },
+    "cooking_event_60min": {
+      "skip": {
+        "forecast_count": 30,
+        "temperature_mae_c": 0.26264851944033957
+      },
+      "light": {
+        "forecast_count": 30,
+        "temperature_mae_c": 0.19701203169480574
+      },
+      "heavy": {
+        "forecast_count": 30,
+        "temperature_mae_c": 0.4231533933132882
+      }
+    }
+  }
+}
