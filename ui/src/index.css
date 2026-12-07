@@ -201,3 +201,202 @@ h1 { margin-bottom: 7px; font: 600 30px Manrope; letter-spacing: -1px; }
   .chart-head { gap: 12px; }
   .chart-legend { max-width: 160px; }
 }
+
+
+.controller-settings {
+  max-width: 760px;
+  margin: 30px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.season-section h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #526174;
+  margin: 0 0 12px;
+}
+
+.season-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.season-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 16px;
+  background: #f7f8fa;
+  border: 2px solid #e2e6eb;
+  border-radius: 16px;
+  color: #14294b;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.season-option:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #a9b7c9;
+}
+
+.season-option.selected.summer {
+  background: #fff2e8;
+  border-color: #d98a4d;
+}
+
+.season-option.selected.winter {
+  background: #edf4fc;
+  border-color: #7199be;
+}
+
+.season-symbol {
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.summer .season-symbol {
+  color: #d97830;
+}
+
+.winter .season-symbol {
+  color: #648bb4;
+}
+
+.season-option strong {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.season-option small {
+  font-size: 12px;
+  color: #738092;
+}
+
+.temperature-setting {
+  padding: 28px;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.temperature-setting.summer {
+  background: linear-gradient(120deg, #fff6ee, #fbe4d4);
+  border: 1px solid #f0d5bf;
+}
+
+.temperature-setting.winter {
+  background: linear-gradient(120deg, #f2f7fc, #dceaf8);
+  border: 1px solid #c4d9ec;
+}
+
+.temperature-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #14294b;
+}
+
+.temperature-setting .temperature-adjuster {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 420px;
+  margin: 16px auto;
+}
+
+.temperature-setting .temperature-adjuster strong {
+  font-size: 52px;
+  color: #14294b;
+  font-weight: 600;
+}
+
+.temperature-setting .temperature-adjuster strong small {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.temperature-setting .temperature-adjuster button {
+  width: 46px;
+  height: 46px;
+  border: 1px solid #ffffff;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #14294b;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.temperature-setting .temperature-adjuster button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.temperature-slider {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 24px auto 8px;
+  accent-color: #14294b;
+  cursor: pointer;
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  max-width: 420px;
+  margin: 0 auto;
+  color: #68778a;
+  font-size: 12px;
+}
+
+.temperature-setting .temperature-range {
+  font-size: 12px;
+  color: #68778a;
+  margin: 18px 0 0;
+}
+
+.season-option:disabled,
+.temperature-slider:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.season-option:focus-visible,
+.temperature-slider:focus-visible {
+  outline: 2px solid #14294b;
+  outline-offset: 4px;
+}
+
+.context-grid.simplified-context {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 600px) {
+  .controller-settings {
+    gap: 16px;
+  }
+
+  .season-options {
+    gap: 10px;
+  }
+
+  .season-option {
+    padding: 18px 10px;
+  }
+
+  .temperature-setting {
+    padding: 20px;
+  }
+
+  .context-grid.simplified-context {
+    grid-template-columns: 1fr;
+  }
+}
+
