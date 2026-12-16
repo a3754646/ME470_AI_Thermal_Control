@@ -1,6 +1,3 @@
-"""Noninteractive paired one-day experiments using the existing ME470 runner.
-Run from project root: python -m api.random_thermal_loads --season both --runs 5
-"""
 from __future__ import annotations
 
 import argparse

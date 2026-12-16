@@ -1,9 +1,3 @@
-"""Bridge between the 1-zone EnergyPlus demo and MATLAB trained stable-v3 MPC.
-
-Keeps the 1PM visitor decision causally honest: future guests/cooking are only
-supplied once the UI has submitted the choice. Weather is held constant over
-12 prediction steps until a weather forecast input is implemented.
-"""
 from __future__ import annotations
 
 
@@ -27,9 +21,6 @@ def trained_mpc_step(engine, *, indoor_c, outdoor_c, target_c, occupants,
             future_occ.append(float(occupants))
             future_cooking_w.append(0.0)
         elif float(minute) < 60.0 * occupancy_checkpoint.checkpoint_hour - 1e-6:
-            # CRITICAL: MPC replay already has the visitor's eventual choice
-            # saved before EnergyPlus starts. Do not reveal it before 1 PM!
-            # Otherwise MPC gets an unfair pre-cooling preview of the event.
             future_occ.append(float(occupants))
             future_cooking_w.append(0.0)
         else:

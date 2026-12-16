@@ -1,22 +1,4 @@
 function commandC = me470_seasonal_mpc_step(Tin, Tout, Tsp, occ, previousCommand, season, minute, lastDelta, futureOcc, futureCookingW, location)
-% ME470 TRAINED v3 RECEDING-HORIZON SUPERVISORY MPC
-% --------------------------------------------------
-% Optimization runs every 5 minutes; prediction horizon is 60 minutes.
-% The controlled quantity is the Zone Temperature Control heating/cooling
-% thermostat setpoint (C), NOT compressor electrical power.
-%
-% Call through api/trained_mpc_bridge.py using the v3 trained model files.
-% The learned models predict 5-minute temperature DELTA and HVAC energy.
-% 81 feasible, piecewise-constant candidate trajectories are evaluated.
-% 0.25 C candidate increments keep the grid manageable; actuator remains
-% a continuous-valued temperature setpoint, not an ON/OFF command.
-%
-% NOTE: Future outside weather is held at the current Tout until a forecast
-% API is integrated. Future occupants/cooking are planned values known now.
-% If the guest hasn't chosen at the 1 PM checkpoint, the future event is
-% intentionally NOT disclosed to the controller.
-%
-% Does not require the MATLAB MPC Optimization Toolbox.
 
 if nargin ~= 11
     error('ME470 trained MPC requires 11 inputs from trained_mpc_bridge.py; restart FastAPI after installing the bridge.');

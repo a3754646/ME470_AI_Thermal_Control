@@ -1,9 +1,3 @@
-"""Non-blocking API for a 1 PM occupancy-change demonstration.
-
-Demo limitation: one interactive session per Uvicorn process. Run with
-one server worker. Use POST /simulation/interactive/start, then poll status,
-invite guests when paused, and GET result when complete.
-"""
 from __future__ import annotations
 
 import logging

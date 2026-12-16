@@ -1,19 +1,3 @@
-
-"""
-ME 470 - Adaptive Thermal Control API
-
-FastAPI backend for the EnergyPlus building simulation.
-
-Current functions:
-    GET  /                       API status
-    GET  /energyplus/locations   Available weather locations
-    POST /energyplus/run         Run a 24-hour EnergyPlus simulation
-
-The EnergyPlus routes are defined in energyplus_routes.py.
-
-MATLAB PID/MPC comparison endpoints will be added later.
-"""
-
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
