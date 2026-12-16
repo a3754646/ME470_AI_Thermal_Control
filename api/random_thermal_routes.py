@@ -1,4 +1,3 @@
-"""Single randomized PID/MPC comparison from Swagger; no interactive pause."""
 import logging
 import secrets
 from argparse import Namespace

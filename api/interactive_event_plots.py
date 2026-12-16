@@ -1,10 +1,3 @@
-"""Add a 1 PM visitor-arrival marker to ME470 interactive comparison plots.
-
-Called after the existing create_comparison_plots(result). Saves separate
-interactive PNGs in the same result directory, preserving original plots.
-
-Does not rerun or alter PID, MPC, or EnergyPlus.
-"""
 from __future__ import annotations
 
 from pathlib import Path

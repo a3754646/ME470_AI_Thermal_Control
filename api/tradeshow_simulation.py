@@ -1,8 +1,3 @@
-"""ME 470: seasonal EnergyPlus thermostat / MATLAB PID / MATLAB MPC runs.
-
-From project root, called by api.energyplus_routes. This module does not replace
-energyplus_adapter.py or energyplus_mpc_runner.py.
-"""
 from __future__ import annotations
 
 import csv

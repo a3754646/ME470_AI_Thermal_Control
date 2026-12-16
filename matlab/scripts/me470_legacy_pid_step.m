@@ -1,29 +1,5 @@
 
 function [duty, integralNext, errorNow] = me470_legacy_pid_step(Tin, Tsp, season, integralPrev, previousError)
-% ME 470 - Conventional PID HVAC Controller
-%
-% Purpose:
-%   Track desired indoor temperature using feedback-only PID control.
-%   No prediction, weather forecast, or occupancy feedforward.
-%
-% Inputs:
-%   Tin           Current indoor temperature [C]
-%   Tsp           Desired indoor temperature [C]
-%   season        'summer' or 'winter'
-%   integralPrev  Previous accumulated error [C*min]
-%   previousError Previous temperature error [C]
-%
-% Outputs:
-%   duty          HVAC availability request [0,1]
-%   integralNext  Updated integral state
-%   errorNow      Current control error
-%
-% IMPORTANT:
-%   Python currently calls this function every 30 minutes.
-%   Python converts the duty request into 5-minute ON/OFF periods.
-%
-%   These gains are initial tuning candidates and must be validated
-%   using EnergyPlus simulations.
 
 %% 1. Controller time step
 sampleMinutes = 30.0;
@@ -78,8 +54,6 @@ rawCandidate = baseDuty ...
     + Kd * derivative;
 
 %% 6. Conditional integration anti-windup
-% Prevent the integral from growing when the HVAC command
-% is already saturated in the same direction as the error.
 
 if (rawCandidate > 1.0 && errorNow > 0) || ...
    (rawCandidate < 0.0 && errorNow < 0)

@@ -1,13 +1,3 @@
-"""ME 470 -- Phase 1: run a one-day EnergyPlus scenario from Python.
-
-This is a read-only integration test: it edits occupancy BEFORE the run,
-lets EnergyPlus use its current thermostat, then parses the resulting CSV.
-It is not yet a closed-loop PID/MPC adapter.
-
-From the project root:
-    python api/energyplus_adapter.py --occupants 4
-"""
-
 from __future__ import annotations
 
 import argparse
